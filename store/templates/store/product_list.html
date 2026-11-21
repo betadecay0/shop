@@ -1,0 +1,21 @@
+{% extends "store/base.html" %}
+
+{% block header %}{% include "store/_header_sub.html" with title="원두 · 재료" show_cart=True %}{% endblock %}
+
+{% block content %}
+<div class="chips">
+  {% for code, label in categories %}
+    <a href="?category={{ code }}" class="{% if code == current %}on{% endif %}">{{ label }}</a>
+  {% endfor %}
+</div>
+<div class="sort"><span>총 {{ products|length }}개</span><span>정렬 ▾</span></div>
+<div class="list-body">
+  <div class="grid">
+    {% for p in products %}
+      {% include "store/_product_card.html" with p=p %}
+    {% empty %}
+      <p style="color:#999">상품이 없습니다.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

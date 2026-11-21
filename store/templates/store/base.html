@@ -1,0 +1,33 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}커피짱{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'store/css/wireframe.css' %}">
+</head>
+<body>
+<div class="app">
+
+  {% block header %}
+  <header class="hd">
+    <a href="{% url 'store:home' %}" class="logo">LOGO</a>
+    <div class="actions"><span class="ico">검색</span><span class="ico">카트</span></div>
+  </header>
+  {% endblock %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  {% block bottom %}
+  <nav class="fixed-bottom tabbar">
+    <a href="{% url 'store:home' %}" class="{% if tab == 'home' %}on{% endif %}"><i></i>홈</a>
+    <a href="{% url 'store:product_list' %}" class="{% if tab == 'category' %}on{% endif %}"><i></i>카테고리</a>
+    <a href="{% url 'store:rental' %}" class="center {% if tab == 'rental' %}on{% endif %}"><i></i>임대상담</a>
+    <a href="{% url 'store:checkout' %}"><i></i>장바구니</a>
+    <a href="#"><i></i>MY</a>
+  </nav>
+  {% endblock %}
+
+</div>
+</body>
+</html>

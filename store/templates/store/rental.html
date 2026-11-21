@@ -1,0 +1,47 @@
+{% extends "store/base.html" %}
+
+{% block title %}커피머신 임대 상담 | 커피짱{% endblock %}
+{% block header %}{% include "store/_header_sub.html" with title="커피머신 임대 상담" %}{% endblock %}
+
+{% block content %}
+<form method="post">
+  {% csrf_token %}
+  <div class="img rhero"><span>안내 영역<br>무상임대 조건 요약 (설치 · A/S · 머신 추천)</span></div>
+
+  <div class="sec" style="border:none;padding-bottom:8px">
+    <div class="sec-h"><b>관심 머신 선택</b><a href="#">전체 ›</a></div>
+  </div>
+  <div class="hscroll">
+    {% for m in machines %}
+    <label class="mc">
+      <input type="radio" name="machine" value="{{ m.id }}" {% if forloop.first %}checked{% endif %}>
+      <div class="img"></div>
+      <b>{{ m.name }}</b><small>{{ m.desc }}</small>
+    </label>
+    {% endfor %}
+  </div>
+
+  <div class="form">
+    <div class="f"><b>상호 / 기관명 *</b><input class="input" name="company" required></div>
+    <div class="f"><b>연락처 *</b><input class="input" name="phone" type="tel" required></div>
+    <div class="f"><b>설치 지역 *</b>
+      <select class="input" name="region" required>
+        <option value="">선택</option><option>서울</option><option>경기</option><option>인천</option><option>기타</option>
+      </select>
+    </div>
+    <div class="f"><b>하루 예상 사용량</b>
+      <div class="cups">
+        {% for c in cups %}<label><input type="radio" name="cups" value="{{ c }}" {% if forloop.counter == 2 %}checked{% endif %}>{{ c }}</label>{% endfor %}
+      </div>
+    </div>
+    <div class="f"><b>문의 내용</b><textarea class="input" name="message" rows="3"></textarea></div>
+  </div>
+
+  <div class="fixed-bottom two">
+    <a href="tel:0000000000" class="btn">전화상담</a>
+    <button type="submit" class="btn fill">상담 신청하기</button>
+  </div>
+</form>
+{% endblock %}
+
+{% block bottom %}{% endblock %}

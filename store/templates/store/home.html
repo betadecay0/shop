@@ -1,0 +1,38 @@
+{% extends "store/base.html" %}
+{% load store_extras %}
+
+{% block content %}
+<div class="img banner"><span>메인 배너 (슬라이드)<br>카피 + [임대 상담 신청] 버튼</span></div>
+
+<div class="quick">
+  <a href="{% url 'store:rental' %}"><i></i>무상임대</a>
+  <a href="{% url 'store:product_list' %}?category=machine"><i></i>머신 구매</a>
+  <a href="{% url 'store:product_list' %}"><i></i>원두·재료</a>
+  <a href="tel:0000000000"><i></i>전화상담</a>
+</div>
+
+<section class="sec">
+  <div class="sec-h"><b>베스트 원두 · 재료</b><a href="{% url 'store:product_list' %}">전체보기 ›</a></div>
+  <div class="grid">
+    {% for p in best_products %}
+      {% include "store/_product_card.html" with p=p %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><b>임대 가능 커피머신</b><a href="{% url 'store:rental' %}">더보기 ›</a></div>
+  <div class="grid">
+    {% for m in machines %}
+    <a class="card" href="{% url 'store:rental' %}">
+      <div class="img"><em class="tagbox">무상임대</em><span>머신 이미지</span></div>
+      <div class="n">{{ m.name }}</div>
+      <div class="m">임대 · 구매 상담</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<a class="call" href="tel:0000000000"><div>고객센터 전화상담<br><small style="color:#999">운영시간</small></div><span class="ico">전화</span></a>
+<footer class="foot">회사 정보 · 사업자번호 · 통신판매업 신고번호<br>이용약관 · 개인정보처리방침</footer>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "store/base.html" %}
+{% load store_extras %}
+
+{% block title %}{{ product.name }} | 커피짱{% endblock %}
+{% block header %}{% include "store/_header_sub.html" with title="" show_cart=True %}{% endblock %}
+
+{% block content %}
+<form method="get" action="{% url 'store:checkout' %}">
+  <div class="img dimg"><span>상품 이미지 (스와이프)</span></div>
+
+  <div class="info">
+    <div class="c">카테고리</div>
+    <h2>{{ product.name }}</h2>
+    <div class="pr">{{ product.price|won }}</div>
+    <dl class="kv"><dt>배송</dt><dd>배송비 · 출고 기준 안내</dd></dl>
+  </div>
+
+  {% if product.category == "bean" %}
+  <div class="opt">
+    <b>분쇄 선택</b>
+    <div class="seg">
+      <label><input type="radio" name="grind" value="whole" checked><span>홀빈</span></label>
+      <label><input type="radio" name="grind" value="espresso"><span>에스프레소용</span></label>
+      <label><input type="radio" name="grind" value="drip"><span>드립용</span></label>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="opt">
+    <div class="qty"><span>수량</span><input type="number" name="qty" value="1" min="1"></div>
+  </div>
+
+  <div class="dtabs"><div class="on">상세정보</div><div>리뷰</div><div>배송·교환</div></div>
+  <div style="padding:14px"><div class="img" style="height:200px"><span>상세 이미지 영역</span></div></div>
+
+  <div class="fixed-bottom buybar">
+    <button type="button" class="btn sq">♡</button>
+    <button type="button" class="btn">장바구니</button>
+    <button type="submit" class="btn fill">바로구매</button>
+  </div>
+</form>
+{% endblock %}
+
+{% block bottom %}{% endblock %}

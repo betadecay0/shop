@@ -1,0 +1,5 @@
+{% load store_extras %}<a class="card" href="{% url 'store:product_detail' p.id %}">
+  <div class="img">{% if p.best %}<em class="tagbox">BEST</em>{% endif %}<span>상품 이미지</span></div>
+  <div class="n">{{ p.name }}</div>
+  <div class="p">{{ p.price|won }}</div>
+</a>

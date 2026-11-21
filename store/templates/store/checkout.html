@@ -1,0 +1,56 @@
+{% extends "store/base.html" %}
+{% load store_extras %}
+
+{% block title %}주문/결제 | 커피짱{% endblock %}
+{% block header %}{% include "store/_header_sub.html" with title="주문/결제" %}{% endblock %}
+
+{% block content %}
+<form method="post">
+  {% csrf_token %}
+  <section class="blk">
+    <h4>배송지<a href="#">변경</a></h4>
+    이름 · 연락처<br>주소
+    <select class="input" name="memo" style="margin-top:8px">
+      <option>배송 요청사항 선택</option>
+      <option>문 앞에 놓아주세요</option>
+      <option>경비실에 맡겨주세요</option>
+    </select>
+  </section>
+
+  <section class="blk">
+    <h4>주문상품 {{ items|length }}건</h4>
+    {% for i in items %}
+    <div class="oi">
+      <div class="img"></div>
+      <div class="t">{{ i.product.name }}<small>{{ i.option }}</small></div>
+      <b>{{ i.amount|won }}</b>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="blk">
+    <h4>결제수단</h4>
+    <div class="pay">
+      <label><input type="radio" name="method" value="naverpay" checked> 네이버페이</label>
+      <label><input type="radio" name="method" value="card"> 신용·체크카드</label>
+      <label><input type="radio" name="method" value="transfer"> 계좌이체 / 무통장입금</label>
+    </div>
+  </section>
+
+  <section class="blk" style="border:none">
+    <h4>결제금액</h4>
+    <dl class="sum">
+      <dt>상품금액</dt><dd>{{ total|won }}</dd>
+      <dt>배송비</dt><dd>0원</dd>
+      <dt class="t">최종 결제금액</dt><dd class="t">{{ total|won }}</dd>
+    </dl>
+    <label style="display:block;margin-top:12px;color:#666"><input type="checkbox" required> 주문 내용 확인 및 결제 동의</label>
+  </section>
+
+  <div class="fixed-bottom paybar">
+    <button type="submit" class="btn fill" style="width:100%">{{ total|won }} 결제하기</button>
+  </div>
+</form>
+{% endblock %}
+
+{% block bottom %}{% endblock %}
