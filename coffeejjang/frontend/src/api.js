@@ -13,16 +13,19 @@ async function request(url, options = {}) {
   return body
 }
 
+const post = (url, data) => request(url, { method: 'POST', body: JSON.stringify(data) })
+
 export const api = {
   home: () => request('/api/home'),
   categories: () => request('/api/categories'),
-  products: (category = 'all') => request(`/api/products?category=${encodeURIComponent(category)}`),
+  products: (category) =>
+    request(category ? `/api/products?category=${encodeURIComponent(category)}` : '/api/products'),
   product: (id) => request(`/api/products/${id}`),
   machines: () => request('/api/machines'),
-  createOrder: (data) => request('/api/orders', { method: 'POST', body: JSON.stringify(data) }),
-  order: (id) => request(`/api/orders/${id}`),
-  createRental: (data) => request('/api/rentals', { method: 'POST', body: JSON.stringify(data) }),
+  createOrder: (data) => post('/api/orders', data),
+  lookupOrder: (orderNo, password) => post('/api/orders/lookup', { orderNo, password }),
+  createInquiry: (data) => post('/api/inquiries', data),
 }
 
-// 14000 -> "14,000원"  (Django의 |won 필터)
+// 14000 -> "14,000원"
 export const won = (n) => `${Number(n).toLocaleString('ko-KR')}원`

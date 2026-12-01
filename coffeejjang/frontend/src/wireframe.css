@@ -11,7 +11,8 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; backgrou
 .hd { height: 52px; padding: 0 14px; border-bottom: 1px solid #ccc; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: #fff; z-index: 10; }
 .hd .actions { display: flex; gap: 10px; }
 .ico { width: 22px; height: 22px; border: 1px solid #999; font-size: 9px; color: #888; display: grid; place-items: center; }
-.logo { width: 110px; height: 24px; border: 1px solid #999; font-size: 11px; color: #666; display: grid; place-items: center; }
+.logo { display: flex; align-items: center; height: 100%; }
+.logo img { height: 40px; width: auto; display: block; }
 
 /* 이미지 자리 */
 .img { background: #eee; border: 1px solid #ccc; position: relative; overflow: hidden; display: grid; place-items: center; color: #999; font-size: 11px; text-align: center; }
@@ -123,3 +124,12 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; backgrou
 .msg.ok { border-color: #9c9; background: #f5fff5; color: #363; }
 .form .msg { margin: 0 0 12px; }
 .ico sup { font-size: 8px; margin-left: 1px; }
+
+/* 1차 추가: 소분류 칩, 체크박스 줄, 상태 뱃지, 실제 이미지 */
+.chips.sub { padding-top: 0; border-bottom: 1px solid #eee; }
+.chips.sub a { font-size: 11px; padding: 4px 9px; border-color: #ccc; color: #666; }
+.chips.sub a.on { background: #fff; color: #000; border: 2px solid #000; }
+.check { display: flex; gap: 6px; align-items: center; color: #555; margin: 4px 0 10px; cursor: pointer; }
+.badge { display: inline-block; border: 1px solid #555; padding: 2px 8px; font-size: 12px; }
+.blk.form { padding-left: 14px; padding-right: 14px; }
+.img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }

@@ -21,18 +21,21 @@ coffeejjang/
 
 ```
 com.coffeejjang
-├── product/   상품·카테고리   Product, Category, ProductRepository, ProductController, dto/
-├── machine/   임대 머신       Machine, MachineRepository, MachineController, dto/
-├── order/     주문           PurchaseOrder, OrderItem, PurchaseOrderRepository, OrderService, OrderController, dto/
-├── rental/    임대 상담       RentalInquiry, RentalInquiryRepository, RentalService, RentalController, dto/
+├── product/   상품·카테고리(2단)  Product, ProductImage, Category, ProductService, ProductController, dto/
+├── machine/   임대 머신          Machine, MachineRepository, MachineController, dto/
+├── order/     주문 (비회원 포함)   PurchaseOrder, OrderItem, OrderStatus, OrderService, OrderController, dto/
+├── inquiry/   문의 (임대/대량구매/AS/상품)  Inquiry, InquiryType, InquiryStatus, InquiryService, InquiryController, dto/
+├── member/    회원 (로그인 기능 준비)  Member, Role, MemberRepository
 ├── home/      홈 화면 (상품+머신 조합)  HomeController, HomeDto
 └── global/    공통
-    ├── config/     샘플 데이터 입력 (DataInitializer)
+    ├── config/     초기 데이터(DataInitializer), 비밀번호 해시(PasswordConfig)
     └── exception/  전역 예외 처리 → {"message": "..."} JSON
 ```
 
+DB 설계와 설계 결정 이유는 [docs/기능정리_DB설계.md](docs/기능정리_DB설계.md) 참고.
+
 - 조회만 하는 도메인(product, machine)은 Controller → Repository 로 바로 연결
-- 저장 로직이 있는 도메인(order, rental)은 Service 에서 `@Transactional` 처리
+- 저장 로직이 있는 도메인(order, inquiry)과 지연 로딩이 필요한 조회(product)는 Service 에서 `@Transactional` 처리
 - `dto/` 는 요청/응답 객체 (record) + Bean Validation
 
 ### frontend 폴더
@@ -51,21 +54,26 @@ com.coffeejjang
 
 | Method | URL | 설명 |
 |---|---|---|
-| GET | `/api/home` | 베스트 상품 4개 + 임대 머신 2개 |
-| GET | `/api/categories` | 카테고리 목록 |
-| GET | `/api/products?category=bean` | 상품 목록 (`all` 또는 생략 시 전체) |
+| GET | `/api/home` | 베스트 상품 + 임대 머신 |
+| GET | `/api/categories` | 카테고리 트리 (대분류 → 소분류) |
+| GET | `/api/products?category=coffee` | 상품 목록. 대분류를 주면 소분류 상품까지 포함 (생략 시 전체) |
 | GET | `/api/products/{id}` | 상품 상세 |
-| GET | `/api/machines` | 임대 가능 머신 목록 |
-| POST | `/api/orders` | 주문 생성 → 201 |
-| GET | `/api/orders/{id}` | 주문 조회 |
-| POST | `/api/rentals` | 임대 상담 신청 → 201 |
-| GET | `/api/rentals` | 상담 신청 목록 (관리자용) |
+| GET | `/api/machines` | 임대 머신 목록 |
+| POST | `/api/orders` | 주문 생성 (비회원, 주문조회 비밀번호 포함) → 201 |
+| POST | `/api/orders/lookup` | 비회원 주문조회 (주문번호 + 비밀번호). 비밀번호를 URL에 남기지 않으려고 POST |
+| POST | `/api/inquiries` | 문의 접수 (`type`: RENTAL / BULK / AS / PRODUCT) → 201 |
 
-주문 요청 예시. 가격은 받지 않고 **서버가 DB 가격으로 계산**합니다 (금액 위변조 방지).
+주문 요청 예시. 가격은 받지 않고 **서버가 DB 가격으로 계산**하고, 주문 시점의 상품명·가격을 **스냅샷**으로 저장합니다.
 
 ```json
 POST /api/orders
-{ "items": [{ "productId": 1, "quantity": 2, "option": "홀빈" }], "memo": "", "payMethod": "card" }
+{
+  "items": [{ "productId": 4, "quantity": 2 }],
+  "ordererName": "홍길동", "ordererPhone": "010-1234-5678",
+  "receiverName": "홍길동", "receiverPhone": "010-1234-5678",
+  "zipcode": "34600", "address": "대전광역시 동구 ...",
+  "payMethod": "transfer", "guestPassword": "1234"
+}
 ```
 
 ## 실행
