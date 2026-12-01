@@ -72,6 +72,13 @@ DB 설계와 설계 결정 이유는 [docs/기능정리_DB설계.md](docs/기능
 | GET | `/api/admin/inquiries?status=RECEIVED` | 관리자 문의 목록 (이름·연락처 표시) |
 | GET · PATCH | `/api/admin/inquiries/{id}` | 관리자 상세 / 상태·내부메모 변경 |
 | POST | `/api/admin/inquiries/{id}/comments` | 관리자 답변 (첨부 가능, 답변완료로 변경) |
+| GET | `/api/admin/summary` | 관리자 홈 요약 (답변대기·오늘 접수·상품/머신 수, 최근 문의) |
+| GET · POST | `/api/admin/products` | 상품 전체(숨김 포함) / 등록 (multipart: `data` + `images`) |
+| GET · PUT | `/api/admin/products/{id}` | 상품 조회 / 수정 (상세설명은 텍스트 → 서버가 이스케이프 HTML) |
+| PATCH | `/api/admin/products/{id}/visible` | 숨김/노출 (삭제 대신) |
+| POST · DELETE · PATCH | `/api/admin/products/{id}/images[/{imageId}[/main]]` | 이미지 추가 / 삭제 / 대표 지정 |
+| GET · POST · PUT · PATCH | `/api/admin/machines[/{id}[/visible \| /image]]` | 임대머신 목록·등록·수정·숨김·이미지 교체 |
+| GET | `/api/files/catalog/**` | 관리자가 올린 상품·머신 이미지 (공개) |
 
 주문 요청 예시. 가격은 받지 않고 **서버가 DB 가격으로 계산**하고, 주문 시점의 상품명·가격을 **스냅샷**으로 저장합니다.
 

@@ -173,3 +173,27 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; backgrou
 
 /* 무상임대 안내 이미지 */
 .guide-img { display: block; width: 100%; height: auto; }
+
+/* 관리자: 메뉴, 요약, 목록, 이미지 */
+.admin-nav { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid #ccc; background: #fafafa; }
+.admin-nav a { text-align: center; padding: 10px 0; color: #777; }
+.admin-nav a.on { color: #000; font-weight: 700; border-bottom: 2px solid #000; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.stat { border: 1px solid #ccc; padding: 12px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.stat b { font-size: 22px; }
+.stat span { color: #888; font-size: 11px; }
+.stat.alert { border-color: #c33; color: #c33; }
+.admin-list li { display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid #eee; }
+.admin-list .thumb { width: 56px; height: 56px; flex-shrink: 0; border: 1px solid #ddd; display: grid; place-items: center; color: #aaa; font-size: 10px; overflow: hidden; background: #fff; }
+.admin-list .thumb img { width: 100%; height: 100%; object-fit: contain; }
+.admin-list .body { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.admin-list .body small { color: #999; font-size: 11px; }
+.admin-list .btn { padding: 6px 10px; font-size: 12px; flex-shrink: 0; }
+.admin-list .hidden-item { background: #f4f4f4; opacity: .65; }
+.machine-form { width: 100%; border: 1px dashed #bbb; margin-top: 8px; }
+.img-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.img-cell { position: relative; width: 84px; height: 84px; border: 1px solid #ccc; background: #fff; display: grid; place-items: center; }
+.img-cell img { width: 100%; height: 100%; object-fit: contain; }
+.img-cell button { position: absolute; top: 2px; right: 2px; border: none; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; cursor: pointer; padding: 1px 5px; }
+.img-cell button.main { top: auto; bottom: 2px; right: 2px; }
+.img-cell.add { border-style: dashed; color: #666; cursor: pointer; font: inherit; font-size: 12px; }

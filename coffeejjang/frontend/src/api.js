@@ -30,13 +30,15 @@ async function request(url, options = {}) {
 }
 
 const post = (url, data) => request(url, { method: 'POST', body: data === undefined ? undefined : JSON.stringify(data) })
-const patch = (url, data) => request(url, { method: 'PATCH', body: JSON.stringify(data) })
+const patch = (url, data) => request(url, { method: 'PATCH', body: data === undefined ? undefined : JSON.stringify(data) })
+const put = (url, data) => request(url, { method: 'PUT', body: JSON.stringify(data) })
+const del = (url) => request(url, { method: 'DELETE' })
 
 // 첨부파일이 있는 요청: data(JSON) + files 를 multipart 로 보낸다
-async function postMultipart(url, data, files = []) {
+async function postMultipart(url, data, files = [], fileField = 'files') {
   const form = new FormData()
-  form.append('data', new Blob([JSON.stringify(data)], { type: 'application/json' }))
-  files.forEach((f) => form.append('files', f))
+  if (data !== undefined) form.append('data', new Blob([JSON.stringify(data)], { type: 'application/json' }))
+  files.forEach((f) => form.append(fileField, f))
   return parse(await fetch(url, { method: 'POST', body: form, headers: await csrfHeader() }))
 }
 
@@ -83,6 +85,26 @@ export const adminApi = {
   reply: (id, content, files) => postMultipart(`/api/admin/inquiries/${id}/comments`, { content }, files),
   update: (id, data) => patch(`/api/admin/inquiries/${id}`, data),
   downloadAttachment: (id, attachmentId) => fetchBlob(`/api/admin/inquiries/${id}/attachments/${attachmentId}`),
+
+  summary: () => request('/api/admin/summary'),
+
+  // 상품 (숨긴 상품 포함, 삭제 대신 숨김)
+  products: () => request('/api/admin/products'),
+  product: (id) => request(`/api/admin/products/${id}`),
+  createProduct: (data, images) => postMultipart('/api/admin/products', data, images, 'images'),
+  updateProduct: (id, data) => put(`/api/admin/products/${id}`, data),
+  setProductVisible: (id, visible) => patch(`/api/admin/products/${id}/visible`, { visible }),
+  addProductImages: (id, images) => postMultipart(`/api/admin/products/${id}/images`, undefined, images, 'images'),
+  removeProductImage: (id, imageId) => del(`/api/admin/products/${id}/images/${imageId}`),
+  mainProductImage: (id, imageId) => patch(`/api/admin/products/${id}/images/${imageId}/main`),
+
+  // 임대 머신 (이미지 1장)
+  machines: () => request('/api/admin/machines'),
+  machine: (id) => request(`/api/admin/machines/${id}`),
+  createMachine: (data, image) => postMultipart('/api/admin/machines', data, image ? [image] : [], 'image'),
+  updateMachine: (id, data) => put(`/api/admin/machines/${id}`, data),
+  setMachineVisible: (id, visible) => patch(`/api/admin/machines/${id}/visible`, { visible }),
+  replaceMachineImage: (id, image) => postMultipart(`/api/admin/machines/${id}/image`, undefined, [image], 'image'),
 }
 
 // 14000 -> "14,000원"

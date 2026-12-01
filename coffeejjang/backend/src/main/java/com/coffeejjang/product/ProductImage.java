@@ -28,6 +28,8 @@ public class ProductImage {
         this.sortOrder = sortOrder;
     }
 
+    void changeSortOrder(int sortOrder) { this.sortOrder = sortOrder; }
+
     public Long getId() { return id; }
     public String getUrl() { return url; }
     public int getSortOrder() { return sortOrder; }

@@ -14,6 +14,10 @@ import AdminLayout from './pages/admin/AdminLayout.jsx'
 import AdminLogin from './pages/admin/AdminLogin.jsx'
 import AdminInquiries from './pages/admin/AdminInquiries.jsx'
 import AdminInquiryDetail from './pages/admin/AdminInquiryDetail.jsx'
+import AdminHome from './pages/admin/AdminHome.jsx'
+import AdminProducts from './pages/admin/AdminProducts.jsx'
+import AdminProductForm from './pages/admin/AdminProductForm.jsx'
+import AdminMachines from './pages/admin/AdminMachines.jsx'
 
 // URL ↔ 화면 연결
 export default function App() {
@@ -36,8 +40,13 @@ export default function App() {
         {/* 관리자 (로그인 필요: AdminLayout 이 확인) */}
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminInquiries />} />
+          <Route index element={<AdminHome />} />
+          <Route path="inquiries" element={<AdminInquiries />} />
           <Route path="inquiries/:id" element={<AdminInquiryDetail />} />
+          <Route path="products" element={<AdminProducts />} />
+          <Route path="products/new" element={<AdminProductForm />} />
+          <Route path="products/:id" element={<AdminProductForm />} />
+          <Route path="machines" element={<AdminMachines />} />
         </Route>
         <Route path="*" element={<p style={{ padding: 20 }}>페이지를 찾을 수 없습니다.</p>} />
       </Routes>

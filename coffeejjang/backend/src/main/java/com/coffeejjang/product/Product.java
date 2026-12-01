@@ -75,6 +75,51 @@ public class Product {
     public void describe(String detailHtml, String legacyUrl) {
         this.detailHtml = detailHtml;
         this.legacyUrl = legacyUrl;
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    /** 관리자 수정 */
+    public void update(Category category, String code, String name, String subtitle, String summary, int price,
+                       boolean best, int sortOrder) {
+        this.category = category;
+        this.code = code;
+        this.name = name;
+        this.subtitle = subtitle;
+        this.summary = summary;
+        this.price = price;
+        this.best = best;
+        this.sortOrder = sortOrder;
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    /** 숨김/노출 (설계 결정 ⑮: 삭제 대신 숨김) */
+    public void changeVisible(boolean visible) {
+        this.visible = visible;
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    /** 이미지 빼기. 빠진 이미지의 URL 을 돌려준다 (파일 정리용) */
+    public String removeImage(Long imageId) {
+        ProductImage target = images.stream().filter(i -> i.getId().equals(imageId)).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("이미지가 없습니다"));
+        images.remove(target);
+        reorderImages();
+        return target.getUrl();
+    }
+
+    /** 대표 이미지로 (맨 앞으로) */
+    public void makeMainImage(Long imageId) {
+        ProductImage target = images.stream().filter(i -> i.getId().equals(imageId)).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("이미지가 없습니다"));
+        images.remove(target);
+        images.add(0, target);
+        reorderImages();
+    }
+
+    private void reorderImages() {
+        for (int i = 0; i < images.size(); i++) {
+            images.get(i).changeSortOrder(i);
+        }
     }
 
     public void addImage(String url) {

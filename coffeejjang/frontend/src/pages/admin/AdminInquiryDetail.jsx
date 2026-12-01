@@ -86,7 +86,7 @@ export default function AdminInquiryDetail() {
           </div>
         ))}
         <ReplyForm id={q.id} onAdded={setData} />
-        <Link to="/admin" className="btn" style={{ marginTop: 12 }}>목록</Link>
+        <Link to="/admin/inquiries" className="btn" style={{ marginTop: 12 }}>목록</Link>
       </section>
     </main>
   )

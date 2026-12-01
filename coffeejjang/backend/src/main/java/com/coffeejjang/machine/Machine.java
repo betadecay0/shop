@@ -38,6 +38,25 @@ public class Machine {
         this.sortOrder = sortOrder;
     }
 
+    /** 관리자 수정 */
+    public void update(String name, String summary, int sortOrder) {
+        this.name = name;
+        this.summary = summary;
+        this.sortOrder = sortOrder;
+    }
+
+    /** 숨김/노출 (설계 결정 ⑮: 삭제 대신 숨김. 단종 머신도 숨김) */
+    public void changeVisible(boolean visible) {
+        this.visible = visible;
+    }
+
+    /** 이미지 교체. 이전 이미지 URL 을 돌려준다 (파일 정리용) */
+    public String replaceImage(String imageUrl) {
+        String old = this.imageUrl;
+        this.imageUrl = imageUrl;
+        return old;
+    }
+
     public Long getId() { return id; }
     public String getName() { return name; }
     public String getSummary() { return summary; }

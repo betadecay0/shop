@@ -16,4 +16,10 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     @EntityGraph(attributePaths = {"category", "images"})
     List<Product> findTop8ByVisibleTrueAndBestTrueOrderBySortOrderAscIdAsc();
+
+    /** 관리자: 숨긴 상품 포함 전체 */
+    @EntityGraph(attributePaths = {"category", "images"})
+    List<Product> findAllByOrderBySortOrderAscIdAsc();
+
+    long countByVisible(boolean visible);
 }
