@@ -1,6 +1,6 @@
 # 처음 한 번:  .env.example 을 복사해서 .env 를 만들고 비밀번호를 채운다
 # 실행:  docker compose up -d --build
-# 접속:  http://localhost:8088
+# 접속:  http://localhost:8088  (서버에서는 .env 의 WEB_PORT=80 → http://서버IP)
 # 종료:  docker compose down        (DB 데이터는 볼륨에 남음)
 # 주의:  docker compose down -v     (-v 를 붙이면 DB 데이터까지 삭제됨!)
 
@@ -56,7 +56,7 @@ services:
     build: ./frontend
     container_name: coffeejjang-frontend
     ports:
-      - "8088:80"   # PC의 8088번 → 컨테이너 80번(nginx)
+      - "${WEB_PORT:-8088}:80"   # PC는 8088(3000 등은 다른 프로젝트가 사용), 서버는 .env 에서 80
     depends_on:
       - backend
     restart: unless-stopped
