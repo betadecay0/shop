@@ -15,17 +15,25 @@ coffeejjang/
 [브라우저] ──> React (5173) ──/api 프록시──> Spring Boot (8081) ──> H2 DB
 ```
 
-### backend 패키지
+### backend 패키지 (도메인별)
 
-| 패키지 | 역할 |
-|---|---|
-| `domain` | JPA 엔티티: `Product`, `Machine`, `PurchaseOrder`, `OrderItem`, `RentalInquiry`, `Category`(enum) |
-| `repository` | Spring Data JPA 리포지토리 |
-| `service` | 주문/임대상담 비즈니스 로직 (`@Transactional`) |
-| `controller` | REST 컨트롤러 (`/api/**`) |
-| `dto` | 요청/응답 객체 (record) + Bean Validation |
-| `exception` | 전역 예외 처리 → `{"message": "..."}` JSON |
-| `config` | 시작 시 샘플 데이터 입력 (`DataInitializer`) |
+기능(도메인) 단위로 묶어서, 한 기능을 고칠 때 한 패키지 안에서 끝나도록 했습니다.
+
+```
+com.coffeejjang
+├── product/   상품·카테고리   Product, Category, ProductRepository, ProductController, dto/
+├── machine/   임대 머신       Machine, MachineRepository, MachineController, dto/
+├── order/     주문           PurchaseOrder, OrderItem, PurchaseOrderRepository, OrderService, OrderController, dto/
+├── rental/    임대 상담       RentalInquiry, RentalInquiryRepository, RentalService, RentalController, dto/
+├── home/      홈 화면 (상품+머신 조합)  HomeController, HomeDto
+└── global/    공통
+    ├── config/     샘플 데이터 입력 (DataInitializer)
+    └── exception/  전역 예외 처리 → {"message": "..."} JSON
+```
+
+- 조회만 하는 도메인(product, machine)은 Controller → Repository 로 바로 연결
+- 저장 로직이 있는 도메인(order, rental)은 Service 에서 `@Transactional` 처리
+- `dto/` 는 요청/응답 객체 (record) + Bean Validation
 
 ### frontend 폴더
 
