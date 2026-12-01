@@ -1,42 +1,55 @@
 // 백엔드(Spring Boot) REST API 호출 모음
 
-async function request(url, options = {}) {
-  const res = await fetch(url, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  })
-  const body = await res.json().catch(() => null)
+// ----- CSRF -----
+// 서버는 로그인을 세션 쿠키로 하기 때문에, 다른 사이트가 몰래 요청을 보내는 것(CSRF)을 막아야 한다.
+// 서버가 내려준 XSRF-TOKEN 쿠키 값을 POST/PATCH 요청마다 X-XSRF-TOKEN 헤더로 같이 보낸다.
+function readCookie(name) {
+  return document.cookie.split('; ').find((c) => c.startsWith(name + '='))?.split('=')[1]
+}
+
+async function csrfHeader() {
+  if (!readCookie('XSRF-TOKEN')) await fetch('/api/csrf') // 쿠키가 아직 없으면 한 번 받아온다
+  return { 'X-XSRF-TOKEN': decodeURIComponent(readCookie('XSRF-TOKEN') ?? '') }
+}
+
+async function parse(res, fallback) {
+  const body = res.status === 204 ? null : await res.json().catch(() => null)
   if (!res.ok) {
     // 서버의 GlobalExceptionHandler 가 {"message": "..."} 로 내려줌
-    throw new Error(body?.message ?? `요청 실패 (${res.status})`)
+    const err = new Error(body?.message ?? fallback ?? `요청 실패 (${res.status})`)
+    err.status = res.status
+    throw err
   }
   return body
 }
 
-const post = (url, data) => request(url, { method: 'POST', body: JSON.stringify(data) })
+async function request(url, options = {}) {
+  const method = options.method ?? 'GET'
+  const headers = { 'Content-Type': 'application/json', ...(method === 'GET' ? {} : await csrfHeader()) }
+  return parse(await fetch(url, { ...options, headers }))
+}
+
+const post = (url, data) => request(url, { method: 'POST', body: data === undefined ? undefined : JSON.stringify(data) })
+const patch = (url, data) => request(url, { method: 'PATCH', body: JSON.stringify(data) })
 
 // 첨부파일이 있는 요청: data(JSON) + files 를 multipart 로 보낸다
 async function postMultipart(url, data, files = []) {
   const form = new FormData()
   form.append('data', new Blob([JSON.stringify(data)], { type: 'application/json' }))
   files.forEach((f) => form.append('files', f))
-  const res = await fetch(url, { method: 'POST', body: form })
-  const body = await res.json().catch(() => null)
-  if (!res.ok) throw new Error(body?.message ?? `요청 실패 (${res.status})`)
-  return body
+  return parse(await fetch(url, { method: 'POST', body: form, headers: await csrfHeader() }))
 }
 
-// 첨부파일 받기 (비밀번호 필요) → Blob
-async function downloadBlob(url, password) {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ password }),
-  })
-  if (!res.ok) {
-    const body = await res.json().catch(() => null)
-    throw new Error(body?.message ?? '파일을 받을 수 없습니다')
-  }
+// 첨부파일 받기 → Blob. 손님은 비밀번호를 POST 로, 관리자는 로그인 세션으로 GET
+async function fetchBlob(url, password) {
+  const res = password === undefined
+    ? await fetch(url)
+    : await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(await csrfHeader()) },
+      body: JSON.stringify({ password }),
+    })
+  if (!res.ok) await parse(res, '파일을 받을 수 없습니다')
   return res.blob()
 }
 
@@ -56,7 +69,20 @@ export const api = {
   addComment: (id, password, content, files) =>
     postMultipart(`/api/inquiries/${id}/comments`, { password, content }, files),
   downloadAttachment: (id, attachmentId, password) =>
-    downloadBlob(`/api/inquiries/${id}/attachments/${attachmentId}`, password),
+    fetchBlob(`/api/inquiries/${id}/attachments/${attachmentId}`, password),
+}
+
+// 관리자 API (로그인 세션 필요)
+export const adminApi = {
+  login: (loginId, password) => post('/api/admin/login', { loginId, password }),
+  logout: () => post('/api/admin/logout'),
+  me: () => request('/api/admin/me'),
+  inquiries: (page = 0, status = '') =>
+    request(`/api/admin/inquiries?page=${page}${status ? `&status=${status}` : ''}`),
+  inquiry: (id) => request(`/api/admin/inquiries/${id}`),
+  reply: (id, content, files) => postMultipart(`/api/admin/inquiries/${id}/comments`, { content }, files),
+  update: (id, data) => patch(`/api/admin/inquiries/${id}`, data),
+  downloadAttachment: (id, attachmentId) => fetchBlob(`/api/admin/inquiries/${id}/attachments/${attachmentId}`),
 }
 
 // 14000 -> "14,000원"

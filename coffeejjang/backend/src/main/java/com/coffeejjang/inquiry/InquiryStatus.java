@@ -1,9 +1,9 @@
 package com.coffeejjang.inquiry;
 
 public enum InquiryStatus {
-    RECEIVED("접수"),
+    RECEIVED("답변대기"),
     IN_PROGRESS("처리중"),
-    DONE("완료");
+    DONE("답변완료");
 
     private final String label;
 

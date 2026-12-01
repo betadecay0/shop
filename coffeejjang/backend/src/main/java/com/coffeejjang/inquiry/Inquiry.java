@@ -108,10 +108,23 @@ public class Inquiry {
         this.privacyAgreed = privacyAgreed;
     }
 
+    /**
+     * 댓글 추가. 관리자가 답하면 "답변완료", 손님이 다시 물으면 "답변대기"로 상태가 바뀐다.
+     */
     public InquiryComment addComment(WriterType writerType, String writerName, String content) {
         InquiryComment comment = new InquiryComment(this, writerType, writerName, content);
         comments.add(comment);
+        this.status = writerType == WriterType.ADMIN ? InquiryStatus.DONE : InquiryStatus.RECEIVED;
         return comment;
+    }
+
+    /** 관리자가 상태를 직접 바꿀 때 (예: 전화로 처리 완료) */
+    public void changeStatus(InquiryStatus status) {
+        this.status = status;
+    }
+
+    public void updateAdminMemo(String adminMemo) {
+        this.adminMemo = adminMemo;
     }
 
     /** 본문 첨부 */

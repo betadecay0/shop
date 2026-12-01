@@ -62,7 +62,7 @@ export default function InquiryDetail() {
             {q.dailyCups && <><dt>사용량</dt><dd>{q.dailyCups}</dd></>}
           </dl>
           <p className="content">{q.content}</p>
-          <Attachments inquiryId={q.id} password={password} files={q.attachments} />
+          <Attachments files={q.attachments} load={(fid) => api.downloadAttachment(q.id, fid, password)} />
         </section>
 
         <section className="blk" style={{ border: 'none' }}>
@@ -75,7 +75,7 @@ export default function InquiryDetail() {
                 <small>{c.createdAt.slice(0, 16).replace('T', ' ')}</small>
               </div>
               <p className="content">{c.content}</p>
-              <Attachments inquiryId={q.id} password={password} files={c.attachments} />
+              <Attachments files={c.attachments} load={(fid) => api.downloadAttachment(q.id, fid, password)} />
             </div>
           ))}
           <CommentForm id={q.id} password={password} onAdded={setInquiry} />

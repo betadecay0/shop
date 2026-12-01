@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.ResponseEntity;
 
 /** 예외를 {"message": "..."} 형태의 JSON으로 통일해서 내려준다. */
 @RestControllerAdvice
@@ -35,6 +37,12 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Map<String, String> unreadable(HttpMessageNotReadableException e) {
         return Map.of("message", "요청 형식이 올바르지 않습니다");
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, String>> status(ResponseStatusException e) {
+        return ResponseEntity.status(e.getStatusCode())
+                .body(Map.of("message", e.getReason() == null ? "요청을 처리할 수 없습니다" : e.getReason()));
     }
 
     @ExceptionHandler(MaxUploadSizeExceededException.class)

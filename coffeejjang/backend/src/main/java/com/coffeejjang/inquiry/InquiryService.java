@@ -10,6 +10,10 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.coffeejjang.global.dto.PageResponse;
 import com.coffeejjang.global.exception.NotFoundException;
+import com.coffeejjang.inquiry.dto.AdminCommentRequest;
+import com.coffeejjang.inquiry.dto.AdminInquiryDetail;
+import com.coffeejjang.inquiry.dto.AdminInquiryListItem;
+import com.coffeejjang.inquiry.dto.AdminUpdateRequest;
 import com.coffeejjang.inquiry.dto.CommentRequest;
 import com.coffeejjang.inquiry.dto.InquiryDetail;
 import com.coffeejjang.inquiry.dto.InquiryListItem;
@@ -99,15 +103,68 @@ public class InquiryService {
 
     /** 첨부파일 다운로드. 다른 글의 파일 id 로 접근하지 못하게 글 id 와 함께 확인 */
     public DownloadFile download(Long id, Long attachmentId, String password) {
-        Inquiry inquiry = authorized(id, password);
+        return fileOf(authorized(id, password), attachmentId);
+    }
+
+    public record DownloadFile(org.springframework.core.io.Resource resource, String name, String contentType) {
+    }
+
+    // ===== 관리자 (/api/admin/** 는 SecurityConfig 에서 ADMIN 만 통과) =====
+
+    public PageResponse<AdminInquiryListItem> adminList(int page, InquiryStatus status) {
+        PageRequest pageable = PageRequest.of(Math.max(page, 0), PAGE_SIZE);
+        return PageResponse.from((status == null
+                ? inquiryRepository.findAllByOrderByIdDesc(pageable)
+                : inquiryRepository.findByStatusOrderByIdDesc(status, pageable))
+                .map(AdminInquiryListItem::from));
+    }
+
+    public AdminInquiryDetail adminDetail(Long id) {
+        return AdminInquiryDetail.from(find(id));
+    }
+
+    /** 관리자 답변 (+ 첨부). 답변하면 상태가 답변완료로 바뀐다 */
+    @Transactional
+    public AdminInquiryDetail addAdminComment(Long id, AdminCommentRequest req, List<MultipartFile> files) {
+        fileStorage.validate(files);
+        Inquiry inquiry = find(id);
+
+        InquiryComment comment = inquiry.addComment(WriterType.ADMIN, "다솜코리아", req.content());
+        List<StoredFile> stored = fileStorage.store(files);
+        try {
+            stored.forEach(f -> inquiry.attach(comment, f));
+            inquiryRepository.flush();
+            return AdminInquiryDetail.from(inquiry);
+        } catch (RuntimeException e) {
+            fileStorage.deleteQuietly(stored);
+            throw e;
+        }
+    }
+
+    @Transactional
+    public AdminInquiryDetail adminUpdate(Long id, AdminUpdateRequest req) {
+        Inquiry inquiry = find(id);
+        if (req.status() != null) inquiry.changeStatus(req.status());
+        if (req.adminMemo() != null) inquiry.updateAdminMemo(req.adminMemo());
+        return AdminInquiryDetail.from(inquiry);
+    }
+
+    public DownloadFile adminDownload(Long id, Long attachmentId) {
+        return fileOf(find(id), attachmentId);
+    }
+
+    private Inquiry find(Long id) {
+        return inquiryRepository.findWithCommentsById(id)
+                .orElseThrow(() -> new NotFoundException("문의가 없습니다"));
+    }
+
+    /** 다른 글의 파일 id 로 접근하지 못하게 글에 속한 파일인지 확인 */
+    private DownloadFile fileOf(Inquiry inquiry, Long attachmentId) {
         InquiryAttachment a = inquiry.getAttachments().stream()
                 .filter(x -> x.getId().equals(attachmentId))
                 .findFirst()
                 .orElseThrow(() -> new NotFoundException("파일이 없습니다"));
         return new DownloadFile(fileStorage.load(a.getStoredName()), a.getOriginalName(), a.getContentType());
-    }
-
-    public record DownloadFile(org.springframework.core.io.Resource resource, String name, String contentType) {
     }
 
     // TODO: 비밀번호 무차별 대입 방지 (같은 IP 연속 실패 시 잠시 차단)

@@ -30,9 +30,11 @@ public class Machine {
 
     protected Machine() {}
 
-    public Machine(String name, String summary, int sortOrder) {
+    public Machine(String name, String summary, String imageUrl, boolean visible, int sortOrder) {
         this.name = name;
         this.summary = summary;
+        this.imageUrl = imageUrl;
+        this.visible = visible;
         this.sortOrder = sortOrder;
     }
 

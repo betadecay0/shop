@@ -18,8 +18,11 @@ public class Product {
     @JoinColumn(name = "category_id")
     private Category category;
 
-    /** 상품코드. 예: tbag02 */
-    @Column(nullable = false, unique = true, length = 50)
+    /**
+     * 기존 사이트 상품코드. 예: tbag02
+     * 기존 데이터에 같은 코드를 쓰는 상품이 있어서 유일값(unique)으로 두지 않는다. (설계 결정 ⑬)
+     */
+    @Column(length = 50)
     private String code;
 
     @Column(nullable = false, length = 100)
@@ -43,6 +46,10 @@ public class Product {
 
     private int sortOrder;
 
+    /** 기존 사이트 상품 페이지 주소. 1차에서는 구매를 여기로 보낸다 (설계 결정 ⑥) */
+    @Column(length = 500)
+    private String legacyUrl;
+
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("sortOrder ASC")
     private List<ProductImage> images = new ArrayList<>();
@@ -65,6 +72,11 @@ public class Product {
         this.sortOrder = sortOrder;
     }
 
+    public void describe(String detailHtml, String legacyUrl) {
+        this.detailHtml = detailHtml;
+        this.legacyUrl = legacyUrl;
+    }
+
     public void addImage(String url) {
         images.add(new ProductImage(this, url, images.size()));
     }
@@ -85,6 +97,7 @@ public class Product {
     public boolean isVisible() { return visible; }
     public boolean isBest() { return best; }
     public int getSortOrder() { return sortOrder; }
+    public String getLegacyUrl() { return legacyUrl; }
     public List<ProductImage> getImages() { return images; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }

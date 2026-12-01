@@ -7,12 +7,12 @@
 
 ```
 coffeejjang/
-├── backend/   Spring Boot 4 (Java 17, Gradle) — REST API, JPA, H2
+├── backend/   Spring Boot 4 (Java 17, Gradle) — REST API, JPA, MySQL, Spring Security
 └── frontend/  React 19 + Vite — 화면(SPA), React Router
 ```
 
 ```
-[브라우저] ──> React (5173) ──/api 프록시──> Spring Boot (8081) ──> H2 DB
+[브라우저] ──> React (5173) ──/api 프록시──> Spring Boot (8081) ──> MySQL (Docker, 3308)
 ```
 
 ### backend 패키지 (도메인별)
@@ -25,10 +25,11 @@ com.coffeejjang
 ├── machine/   임대 머신          Machine, MachineRepository, MachineController, dto/
 ├── order/     주문 (비회원 포함)   PurchaseOrder, OrderItem, OrderStatus, OrderService, OrderController, dto/
 ├── inquiry/   1:1 문의 게시판 (비밀글+댓글+첨부)  Inquiry, InquiryComment, InquiryAttachment, InquiryFileStorage, InquiryService, InquiryController, dto/
-├── member/    회원 (로그인 기능 준비)  Member, Role, MemberRepository
+├── member/    회원·로그인 사용자 조회  Member, Role, MemberUserDetailsService
+├── admin/     관리자 로그인 (세션)  AdminAuthController
 ├── home/      홈 화면 (상품+머신 조합)  HomeController, HomeDto
 └── global/    공통
-    ├── config/     초기 데이터(DataInitializer), 비밀번호 해시(PasswordConfig)
+    ├── config/     보안(SecurityConfig), 초기 데이터(DataInitializer + seed/catalog.json), 관리자 계정 생성
     └── exception/  전역 예외 처리 → {"message": "..."} JSON
 ```
 
@@ -66,6 +67,11 @@ DB 설계와 설계 결정 이유는 [docs/기능정리_DB설계.md](docs/기능
 | POST | `/api/inquiries/{id}/view` | 글 비밀번호로 열람 (본문·첨부·댓글) |
 | POST | `/api/inquiries/{id}/comments` | 손님 댓글 (multipart, 첨부 가능) |
 | POST | `/api/inquiries/{id}/attachments/{attachmentId}` | 첨부파일 다운로드 (비밀번호 필요) |
+| GET | `/api/csrf` | CSRF 쿠키(XSRF-TOKEN) 발급. POST/PATCH 는 `X-XSRF-TOKEN` 헤더 필요 |
+| POST | `/api/admin/login` · `/api/admin/logout`, GET `/api/admin/me` | 관리자 로그인 (세션) |
+| GET | `/api/admin/inquiries?status=RECEIVED` | 관리자 문의 목록 (이름·연락처 표시) |
+| GET · PATCH | `/api/admin/inquiries/{id}` | 관리자 상세 / 상태·내부메모 변경 |
+| POST | `/api/admin/inquiries/{id}/comments` | 관리자 답변 (첨부 가능, 답변완료로 변경) |
 
 주문 요청 예시. 가격은 받지 않고 **서버가 DB 가격으로 계산**하고, 주문 시점의 상품명·가격을 **스냅샷**으로 저장합니다.
 
@@ -82,7 +88,17 @@ POST /api/orders
 
 ## 실행
 
-**backend** (Java 17)
+**0. DB 먼저 띄우기** (로컬 개발도 Docker 의 MySQL 사용)
+
+```powershell
+Copy-Item .env.example .env   # 처음 한 번, 비밀번호 채우기
+docker compose up -d mysql
+```
+
+- MySQL 은 `127.0.0.1:3308` 로만 열립니다 (3306·3307 은 이 PC의 다른 MySQL 이 사용 중).
+- 백엔드는 실행할 때 프로젝트 루트의 `.env` 를 자동으로 읽습니다 (`spring.config.import`).
+
+**1. backend** (Java 17)
 
 ```powershell
 cd backend
@@ -90,11 +106,12 @@ cd backend
 ```
 
 - http://localhost:8081/api/home
-- H2 콘솔: http://localhost:8081/h2-console (JDBC URL `jdbc:h2:mem:coffeejjang`)
+- 관리자: http://localhost:5173/admin (계정은 `.env` 의 `ADMIN_ID` / `ADMIN_PASSWORD`, 첫 실행 때 자동 생성)
+- 테스트(`gradlew test`)는 DB 없이 메모리 DB(H2, `test` 프로필)로 돌아갑니다.
 - 8080은 이 PC의 Oracle이 쓰고 있어서 8081을 사용합니다.
 - `JAVA_HOME` 오류가 나면 JDK 폴더를 가리키게 고쳐야 합니다 (예: `C:\Users\USER\.jdks\corretto-17.0.10`).
 
-**frontend** (Node 22)
+**2. frontend** (Node 22)
 
 ```powershell
 cd frontend
@@ -135,8 +152,8 @@ docker compose down            # 종료 (DB 데이터는 남음)
 | | 로컬 개발 (`gradlew bootRun`) | Docker (`docker compose`) |
 |---|---|---|
 | 설정 파일 | `application.properties` | + `application-prod.properties` (`SPRING_PROFILES_ACTIVE=prod`) |
-| DB | H2 메모리 DB (재시작 시 초기화) | MySQL (데이터 유지) |
-| 테이블 생성 | `create-drop` | `update` (TODO: DB 설계 확정 후 Flyway + `validate`) |
+| DB | MySQL (Docker, localhost:3308) | MySQL (컨테이너 내부) |
+| 테이블 생성 | `update` | `update` (TODO: DB 설계 확정 후 Flyway + `validate`) |
 
 MySQL 직접 접속:
 
@@ -156,7 +173,7 @@ docker exec -it coffeejjang-db mysql -u coffeejjang -p coffeejjang
 
 | Django | Spring Boot + React |
 |---|---|
-| `store/data.py` 더미 데이터 | JPA 엔티티 + H2 DB (`DataInitializer`) |
+| `store/data.py` 더미 데이터 | 기존 사이트 수집 데이터(`seed/catalog.json`) → MySQL (`DataInitializer`) |
 | `views.py` (HTML 렌더링) | `@RestController` (JSON 응답) |
 | `templates/*.html` | `pages/*.jsx` |
 | `_product_card.html`, `_header_sub.html` | `ProductCard.jsx`, `Header.jsx` |

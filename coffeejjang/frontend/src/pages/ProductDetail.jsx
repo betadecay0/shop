@@ -1,39 +1,26 @@
-import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { api, won } from '../api.js'
 import useFetch from '../useFetch.js'
-import { useCart } from '../cart.jsx'
 import { SubHeader } from '../components/Header.jsx'
 
+// 상품 상세.
+// 1차: 결제는 기존 사이트에서 한다 (설계 결정 ⑥) → [구매하기]는 기존 사이트의 같은 상품 페이지로 이동.
+// 가격·결제는 기존 사이트가 자기 DB 로 계산하므로 우리 쪽에서 금액을 넘기지 않는다.
+// (자체 장바구니/주문 기능은 코드에 남겨두고, PG 연동 때 다시 연결)
 export default function ProductDetail() {
   const { id } = useParams()
-  const navigate = useNavigate()
-  const cart = useCart()
   const { data: product, error } = useFetch(() => api.product(id), [id])
-  const [qty, setQty] = useState(1)
 
   if (error) return <><SubHeader /><p className="msg">{error}</p></>
   if (!product) return <SubHeader />
 
-  const quantity = Math.max(1, Number(qty) || 1)
-
-  const addToCart = () => {
-    cart.add(product, quantity, null)
-    if (confirm('장바구니에 담았습니다. 장바구니로 이동할까요?')) navigate('/checkout')
-  }
-
-  // 바로구매: 장바구니를 거치지 않고 이 상품만 결제 화면으로 넘긴다
-  const buyNow = () => {
-    navigate('/checkout', { state: { buyNow: [{ product, quantity, option: null }] } })
-  }
-
   return (
     <>
-      <SubHeader showCart />
+      <SubHeader />
       <main>
         <div className="img dimg">
           {product.images.length > 0
-            ? <img src={product.images[0]} alt={product.name} />
+            ? <img src={product.images[0]} alt={product.name} style={{ objectFit: 'contain', background: '#fff' }} />
             : <span>상품 이미지</span>}
         </div>
 
@@ -43,14 +30,10 @@ export default function ProductDetail() {
           {product.subtitle && <div className="c" style={{ fontSize: 13 }}>{product.subtitle}</div>}
           <div className="pr">{won(product.price)}</div>
           {product.summary && <p style={{ marginTop: 6, color: '#555' }}>{product.summary}</p>}
-          <dl className="kv"><dt>상품코드</dt><dd>{product.code}</dd><dt>배송</dt><dd>배송비 · 출고 기준 안내</dd></dl>
-        </div>
-
-        <div className="opt">
-          <div className="qty">
-            <span>수량</span>
-            <input type="number" min="1" value={qty} onChange={(e) => setQty(e.target.value)} />
-          </div>
+          <dl className="kv">
+            {product.code && <><dt>상품코드</dt><dd>{product.code}</dd></>}
+            <dt>배송</dt><dd>배송비 · 출고 기준 안내</dd>
+          </dl>
         </div>
 
         <div className="dtabs">
@@ -58,18 +41,19 @@ export default function ProductDetail() {
           <Link to={`/inquiries/new?productId=${product.id}`}>상품문의</Link>
           <div>배송·교환</div>
         </div>
-        <div style={{ padding: 14 }}>
+        <div className="detail" style={{ padding: 14 }}>
           {product.detailHtml
-            // 관리자가 등록한 상세설명 HTML (관리자만 입력 가능)
+            // 상세설명 HTML (초기 데이터는 서버에서 이스케이프, 이후 관리자만 입력 가능)
             ? <div dangerouslySetInnerHTML={{ __html: product.detailHtml }} />
             : <div className="img" style={{ height: 200 }}><span>상세 이미지 영역</span></div>}
         </div>
       </main>
 
       <div className="fixed-bottom buybar">
-        <button type="button" className="btn sq">♡</button>
-        <button type="button" className="btn" onClick={addToCart}>장바구니</button>
-        <button type="button" className="btn fill" onClick={buyNow}>바로구매</button>
+        <Link to={`/inquiries/new?productId=${product.id}`} className="btn">상품문의</Link>
+        {product.legacyUrl
+          ? <a href={product.legacyUrl} target="_blank" rel="noopener noreferrer" className="btn fill">구매하기</a>
+          : <button type="button" className="btn fill" disabled>준비 중</button>}
       </div>
     </>
   )

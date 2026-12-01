@@ -32,7 +32,7 @@ export default function InquiryList() {
                 </div>
                 <div className="meta">
                   <span>{q.writer} · {q.createdAt.slice(0, 10)}</span>
-                  <span className={`state ${q.status === '완료' ? 'done' : ''}`}>{q.status}</span>
+                  <span className={`state ${q.status === '답변완료' ? 'done' : ''}`}>{q.status}</span>
                 </div>
               </Link>
             </li>

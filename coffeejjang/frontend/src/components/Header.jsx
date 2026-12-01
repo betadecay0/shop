@@ -1,13 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { useCart } from '../cart.jsx'
 
+// 1차: 결제는 기존 사이트에서 하므로 장바구니 아이콘 대신 문의 바로가기
 function CartIcon() {
-  const { items } = useCart()
-  return (
-    <Link to="/checkout" className="ico">
-      카트{items.length > 0 && <sup>{items.length}</sup>}
-    </Link>
-  )
+  return <Link to="/inquiries" className="ico">문의</Link>
 }
 
 // 메인 헤더 (base.html 의 기본 header)

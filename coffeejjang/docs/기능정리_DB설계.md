@@ -82,6 +82,9 @@
 | ⑧ | 문의글(`inquiry`) 1 : N 댓글(`inquiry_comment`), 댓글이 `inquiry_id` FK로 부모 참조 | 손님·관리자가 여러 번 주고받을 수 있게 | 답변 1개 컬럼 |
 | ⑨ | 첨부파일(`inquiry_attachment`)에 `inquiry_id` 필수 + `comment_id` 선택 | 본문/댓글 양쪽에 파일을 붙일 수 있음. 문의 상세에서 댓글 테이블을 거치지 않고 글 단위로 한 번에 조회하려고 **의도적 반정규화**. 정합성은 코드에서 댓글의 부모 글 id를 자동으로 넣어 보장 | inquiry_id/comment_id 중 하나만 채우기(완전 정규화), 테이블 2개로 분리 |
 | ⑩ | 문의는 **전부 비밀글**, 비회원은 **글 비밀번호(BCrypt)**로 조회 | 연락처·상호 등 개인정보 포함. 기존 사이트 입력 항목 + 비밀번호만 추가 | 공개글, 작성자 선택 |
+| ⑪ | 관리자 로그인은 **세션 방식** (Spring Security) | 프론트·백엔드가 nginx 뒤 같은 주소라 쿠키 세션이 가장 단순. 로그아웃·만료를 서버가 바로 통제. 쿠키 인증이라 CSRF 토큰(XSRF-TOKEN) 적용 | JWT (서버 여러 대/앱일 때 유리, 만료·재발급 처리 필요) |
+| ⑫ | 첫 관리자 계정은 **.env(ADMIN_ID / ADMIN_PASSWORD)로 서버 시작 시 생성** | 비밀번호가 코드·Git 에 남지 않음. 이미 있으면 건드리지 않음 | 회원가입 후 DB에서 role 직접 변경 |
+| ⑬ | 상품코드(`product.code`)는 **유일값(unique)이 아님**, 기존 사이트 URL(`legacy_url`) 저장 | 기존 사이트 데이터에 같은 코드를 쓰는 상품이 있음(tbag02, box03 등). 상품 식별은 id 로 하고, 코드는 표시용. 결제는 legacy_url 로 기존 사이트 이동(⑥) | 코드 unique + 중복 시 접미사 붙이기 |
 
 ### ERD (1차 범위)
 
@@ -121,7 +124,7 @@ erDiagram
     PRODUCT {
         bigint id PK
         bigint category_id FK
-        varchar code UK "상품코드 예: tbag02"
+        varchar code "기존 상품코드 (중복 있음)"
         varchar name
         varchar subtitle "예: 100 Tbag"
         varchar summary
@@ -130,6 +133,7 @@ erDiagram
         boolean visible
         boolean best
         int sort_order
+        varchar legacy_url "기존 사이트 상품 주소 (구매 이동)"
         datetime created_at
         datetime updated_at
     }
@@ -225,6 +229,12 @@ erDiagram
 - 회원 배송지(주소) 저장
 
 ## 4. 클라이언트에게 확인할 것 ❓
+
+### 데이터 수집 중 발견 (2026-12-01)
+- 기존 사이트 상품코드 중복: `tbag02`, `tbag01`, `box03`, `box04`, `machine02` 가 서로 다른 상품에 쓰임
+- 박스구매 상품 설명에 "실제 판매가는 195,000원" 인데 판매가는 175,000원 (box05·box06 등) → 어느 쪽이 맞는지
+- 원두커피머신 DSK-C10-FA, DSK-F04 는 "단종" 표기 → 숨김 처리함
+
 1. 비회원 주문 허용? (기존 사이트에 "주문확인"이 있어서 허용 중으로 보임)
 2. 결제 수단: 카드 / 계좌이체 / 무통장입금(가상계좌) 중 무엇? 기존 PG사 계약 유지?
 3. 배송비 정책: 무료? 금액 이상 무료? 박스구매는?
