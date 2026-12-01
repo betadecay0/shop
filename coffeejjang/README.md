@@ -95,23 +95,47 @@ npm run dev
 
 ## Docker로 실행
 
-Docker Desktop만 켜져 있으면 Java/Node 설치 없이 한 번에 뜹니다.
+Docker Desktop만 켜져 있으면 Java/Node/MySQL 설치 없이 한 번에 뜹니다.
+
+처음 한 번만: `.env.example` 을 복사해서 `.env` 를 만들고 비밀번호를 채웁니다. (`.env` 는 Git에 올라가지 않음)
+
+```powershell
+Copy-Item .env.example .env
+```
 
 ```powershell
 docker compose up -d --build   # 빌드 + 실행 (처음엔 몇 분 걸림)
 docker compose ps              # 상태 확인
 docker compose logs -f backend # 백엔드 로그 보기 (Ctrl+C로 빠져나옴)
-docker compose down            # 종료
+docker compose down            # 종료 (DB 데이터는 남음)
 ```
 
+> ⚠️ `docker compose down -v` 처럼 `-v` 를 붙이면 **DB 데이터가 전부 삭제**됩니다.
+
 - 접속: http://localhost:8088
-- 구성: `frontend`(nginx, 8088→80) → `/api` 요청만 → `backend`(Spring Boot, 내부 8081)
-- 백엔드는 외부에 포트를 열지 않고, nginx를 통해서만 접근합니다.
+- 구성: `frontend`(nginx, 8088→80) → `/api` 요청만 → `backend`(Spring Boot, 내부 8081) → `mysql`(MySQL 8.4, 내부 3306)
+- 백엔드와 DB는 외부에 포트를 열지 않고, nginx를 통해서만 접근합니다.
+- DB 데이터는 Docker 볼륨 `coffeejjang_mysql-data` 에 저장되어 컨테이너를 다시 만들어도 유지됩니다.
 - 코드를 고친 뒤에는 `docker compose up -d --build` 로 다시 빌드합니다.
+
+### 로컬 개발 vs Docker(운영)
+
+| | 로컬 개발 (`gradlew bootRun`) | Docker (`docker compose`) |
+|---|---|---|
+| 설정 파일 | `application.properties` | + `application-prod.properties` (`SPRING_PROFILES_ACTIVE=prod`) |
+| DB | H2 메모리 DB (재시작 시 초기화) | MySQL (데이터 유지) |
+| 테이블 생성 | `create-drop` | `update` (TODO: DB 설계 확정 후 Flyway + `validate`) |
+
+MySQL 직접 접속:
+
+```powershell
+docker exec -it coffeejjang-db mysql -u coffeejjang -p coffeejjang
+```
 
 | 파일 | 역할 |
 |---|---|
-| `docker-compose.yml` | 두 컨테이너를 묶어서 실행 |
+| `docker-compose.yml` | mysql, backend, frontend 컨테이너를 묶어서 실행 |
+| `.env.example` | 필요한 설정값 목록 (복사해서 `.env` 로 사용) |
 | `backend/Dockerfile` | Gradle로 jar 빌드 → JRE 이미지에서 실행 (멀티 스테이지) |
 | `frontend/Dockerfile` | Node로 React 빌드 → nginx 이미지에서 정적 파일 제공 |
 | `frontend/nginx.conf` | `/api` 백엔드 프록시 + React Router 새로고침 처리 |
@@ -133,7 +157,9 @@ docker compose down            # 종료
 - [ ] 디자인 시안 적용 (`wireframe.css` 교체)
 - [ ] 회원/로그인 (Spring Security + JWT)
 - [x] Docker Compose (frontend nginx + backend)
-- [ ] MySQL 전환 (compose에 DB 컨테이너 추가)
+- [x] MySQL 전환 (compose에 DB 컨테이너 추가)
+- [ ] DB 설계 확정 + Flyway 마이그레이션
+- [ ] HTTPS, DB 자동 백업, 서버(Vultr) 배포
 - [ ] GitHub Actions CI (빌드/테스트)
 - [ ] AI 기능: 사용량·예산 기반 머신 추천, 상담 내용 요약 (LLM API, Python FastAPI 연동)
 - [ ] API 테스트 코드 (MockMvc)

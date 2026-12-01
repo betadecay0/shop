@@ -1,11 +1,44 @@
+# 처음 한 번:  .env.example 을 복사해서 .env 를 만들고 비밀번호를 채운다
 # 실행:  docker compose up -d --build
 # 접속:  http://localhost:8088
-# 종료:  docker compose down
+# 종료:  docker compose down        (DB 데이터는 볼륨에 남음)
+# 주의:  docker compose down -v     (-v 를 붙이면 DB 데이터까지 삭제됨!)
 
 services:
+  mysql:
+    image: mysql:8.4
+    container_name: coffeejjang-db
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      TZ: Asia/Seoul
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql   # 컨테이너를 지워도 데이터는 여기 남는다
+    # 외부에 열지 않음. backend만 내부 네트워크로 접근.
+    healthcheck:
+      # 127.0.0.1(TCP)로 확인: 첫 실행 초기화 중의 임시 서버(소켓 전용)를 "준비됨"으로 착각하지 않게
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
   backend:
     build: ./backend
     container_name: coffeejjang-backend
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_HOST: mysql
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      TZ: Asia/Seoul
+    depends_on:
+      mysql:
+        condition: service_healthy   # MySQL이 완전히 뜬 다음에 시작
     # 외부에 열지 않음. frontend(nginx)만 내부 네트워크로 접근.
     expose:
       - "8081"
@@ -19,3 +52,6 @@ services:
     depends_on:
       - backend
     restart: unless-stopped
+
+volumes:
+  mysql-data:
