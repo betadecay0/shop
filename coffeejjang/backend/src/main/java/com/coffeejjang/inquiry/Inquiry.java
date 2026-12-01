@@ -1,6 +1,8 @@
 package com.coffeejjang.inquiry;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.coffeejjang.machine.Machine;
 import com.coffeejjang.member.Member;
@@ -9,7 +11,9 @@ import com.coffeejjang.product.Product;
 import jakarta.persistence.*;
 
 /**
- * 문의 (임대 / 대량구매 / AS / 상품문의). 입력 항목이 같아서 한 테이블 + type 으로 구분. (설계 결정 ②)
+ * 1:1 문의글 (임대 / 대량구매 / AS / 상품문의). 한 테이블 + type 으로 구분. (설계 결정 ②)
+ * 전부 비밀글이고, 비회원은 글 비밀번호로 조회한다. (설계 결정 ⑩)
+ * 댓글(InquiryComment)과 첨부파일(InquiryAttachment)이 자식으로 붙는다. (설계 결정 ⑧ ⑨)
  */
 @Entity
 public class Inquiry {
@@ -35,6 +39,12 @@ public class Inquiry {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id")
     private Product product;
+
+    @Column(nullable = false, length = 100)
+    private String title;
+
+    /** 비회원 글 비밀번호 (BCrypt 해시) */
+    private String password;
 
     @Column(nullable = false, length = 50)
     private String name;
@@ -62,20 +72,32 @@ public class Inquiry {
     @Column(nullable = false, length = 20)
     private InquiryStatus status = InquiryStatus.RECEIVED;
 
+    /** 관리자 내부 메모 (손님에게 안 보임) */
     @Lob
     private String adminMemo;
+
+    @OneToMany(mappedBy = "inquiry", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("id ASC")
+    private List<InquiryComment> comments = new ArrayList<>();
+
+    /** 본문 + 댓글의 첨부파일 전부 (설계 결정 ⑨: inquiry_id 로 한 번에 조회) */
+    @OneToMany(mappedBy = "inquiry", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("id ASC")
+    private List<InquiryAttachment> attachments = new ArrayList<>();
 
     private LocalDateTime createdAt = LocalDateTime.now();
 
     protected Inquiry() {}
 
-    public Inquiry(InquiryType type, Member member, Machine machine, Product product, String name, String phone,
-                   String email, String company, String region, String dailyCups, String content,
-                   boolean privacyAgreed) {
+    public Inquiry(InquiryType type, Member member, Machine machine, Product product, String title, String password,
+                   String name, String phone, String email, String company, String region, String dailyCups,
+                   String content, boolean privacyAgreed) {
         this.type = type;
         this.member = member;
         this.machine = machine;
         this.product = product;
+        this.title = title;
+        this.password = password;
         this.name = name;
         this.phone = phone;
         this.email = email;
@@ -86,11 +108,44 @@ public class Inquiry {
         this.privacyAgreed = privacyAgreed;
     }
 
+    public InquiryComment addComment(WriterType writerType, String writerName, String content) {
+        InquiryComment comment = new InquiryComment(this, writerType, writerName, content);
+        comments.add(comment);
+        return comment;
+    }
+
+    /** 본문 첨부 */
+    public InquiryAttachment attach(StoredFile file) {
+        InquiryAttachment a = InquiryAttachment.forInquiry(this, file);
+        attachments.add(a);
+        return a;
+    }
+
+    /** 댓글 첨부. inquiry_id 는 댓글의 부모 글에서 자동으로 채워진다 (반정규화 정합성 보장) */
+    public InquiryAttachment attach(InquiryComment comment, StoredFile file) {
+        if (comment.getInquiry() != this) {
+            throw new IllegalArgumentException("다른 문의글의 댓글입니다");
+        }
+        InquiryAttachment a = InquiryAttachment.forComment(comment, file);
+        attachments.add(a);
+        return a;
+    }
+
+    public List<InquiryAttachment> bodyAttachments() {
+        return attachments.stream().filter(a -> a.getComment() == null).toList();
+    }
+
+    public List<InquiryAttachment> attachmentsOf(InquiryComment comment) {
+        return attachments.stream().filter(a -> a.getComment() == comment).toList();
+    }
+
     public Long getId() { return id; }
     public InquiryType getType() { return type; }
     public Member getMember() { return member; }
     public Machine getMachine() { return machine; }
     public Product getProduct() { return product; }
+    public String getTitle() { return title; }
+    public String getPassword() { return password; }
     public String getName() { return name; }
     public String getPhone() { return phone; }
     public String getEmail() { return email; }
@@ -101,5 +156,7 @@ public class Inquiry {
     public boolean isPrivacyAgreed() { return privacyAgreed; }
     public InquiryStatus getStatus() { return status; }
     public String getAdminMemo() { return adminMemo; }
+    public List<InquiryComment> getComments() { return comments; }
+    public List<InquiryAttachment> getAttachments() { return attachments; }
     public LocalDateTime getCreatedAt() { return createdAt; }
 }

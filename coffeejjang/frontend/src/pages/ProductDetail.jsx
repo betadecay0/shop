@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, won } from '../api.js'
 import useFetch from '../useFetch.js'
 import { useCart } from '../cart.jsx'
@@ -53,7 +53,11 @@ export default function ProductDetail() {
           </div>
         </div>
 
-        <div className="dtabs"><div className="on">상세정보</div><div>상품문의</div><div>배송·교환</div></div>
+        <div className="dtabs">
+          <div className="on">상세정보</div>
+          <Link to={`/inquiries/new?productId=${product.id}`}>상품문의</Link>
+          <div>배송·교환</div>
+        </div>
         <div style={{ padding: 14 }}>
           {product.detailHtml
             // 관리자가 등록한 상세설명 HTML (관리자만 입력 가능)

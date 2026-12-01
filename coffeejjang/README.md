@@ -24,7 +24,7 @@ com.coffeejjang
 ├── product/   상품·카테고리(2단)  Product, ProductImage, Category, ProductService, ProductController, dto/
 ├── machine/   임대 머신          Machine, MachineRepository, MachineController, dto/
 ├── order/     주문 (비회원 포함)   PurchaseOrder, OrderItem, OrderStatus, OrderService, OrderController, dto/
-├── inquiry/   문의 (임대/대량구매/AS/상품)  Inquiry, InquiryType, InquiryStatus, InquiryService, InquiryController, dto/
+├── inquiry/   1:1 문의 게시판 (비밀글+댓글+첨부)  Inquiry, InquiryComment, InquiryAttachment, InquiryFileStorage, InquiryService, InquiryController, dto/
 ├── member/    회원 (로그인 기능 준비)  Member, Role, MemberRepository
 ├── home/      홈 화면 (상품+머신 조합)  HomeController, HomeDto
 └── global/    공통
@@ -61,7 +61,11 @@ DB 설계와 설계 결정 이유는 [docs/기능정리_DB설계.md](docs/기능
 | GET | `/api/machines` | 임대 머신 목록 |
 | POST | `/api/orders` | 주문 생성 (비회원, 주문조회 비밀번호 포함) → 201 |
 | POST | `/api/orders/lookup` | 비회원 주문조회 (주문번호 + 비밀번호). 비밀번호를 URL에 남기지 않으려고 POST |
-| POST | `/api/inquiries` | 문의 접수 (`type`: RENTAL / BULK / AS / PRODUCT) → 201 |
+| GET | `/api/inquiries?page=0` | 1:1 문의 목록 (비밀글: 제목·가린 작성자·상태만) |
+| POST | `/api/inquiries` | 문의 작성 (multipart: `data` JSON + `files` 최대 5개, `type`: RENTAL / BULK / AS / PRODUCT) → 201 |
+| POST | `/api/inquiries/{id}/view` | 글 비밀번호로 열람 (본문·첨부·댓글) |
+| POST | `/api/inquiries/{id}/comments` | 손님 댓글 (multipart, 첨부 가능) |
+| POST | `/api/inquiries/{id}/attachments/{attachmentId}` | 첨부파일 다운로드 (비밀번호 필요) |
 
 주문 요청 예시. 가격은 받지 않고 **서버가 DB 가격으로 계산**하고, 주문 시점의 상품명·가격을 **스냅샷**으로 저장합니다.
 

@@ -35,7 +35,10 @@ services:
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
+      APP_UPLOAD_DIR: /app/uploads
       TZ: Asia/Seoul
+    volumes:
+      - uploads:/app/uploads   # 문의 첨부파일 (컨테이너를 다시 만들어도 유지, 백업 대상)
     depends_on:
       mysql:
         condition: service_healthy   # MySQL이 완전히 뜬 다음에 시작
@@ -55,3 +58,4 @@ services:
 
 volumes:
   mysql-data:
+  uploads:

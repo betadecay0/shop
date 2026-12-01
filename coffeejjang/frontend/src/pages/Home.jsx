@@ -47,6 +47,10 @@ export default function Home() {
           </div>
         </section>
 
+        <Link className="call" to="/inquiries">
+          <div>1:1 문의 게시판<br /><small style={{ color: '#999' }}>임대 · 대량구매 · A/S 문의 (비밀글)</small></div>
+          <span className="ico">문의</span>
+        </Link>
         <a className="call" href="tel:07043350118">
           <div>고객센터 070-4335-0118<br /><small style={{ color: '#999' }}>운영시간</small></div>
           <span className="ico">전화</span>

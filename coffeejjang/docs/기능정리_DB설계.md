@@ -77,6 +77,11 @@
 | ③ | 카테고리는 **테이블 하나 + 부모 카테고리 참조**(`category.parent_id`, 자기참조) | 대분류/소분류를 한 테이블로 표현. 소분류 없는 대분류(기타상품)도 자연스럽고 3단이 생겨도 구조 변경 없음 | 대분류·소분류 테이블 분리 |
 | ④ | **비회원 주문 허용** (`orders.member_id` NULL 허용 + 조회용 비밀번호) | 기존 사이트에서 비회원 주문확인을 쓰고 있음 | 회원만 주문 |
 | ⑤ | 주문상품에 **상품명·가격 스냅샷 저장** (`order_item.product_name`, `unit_price`) | 가격이 바뀌거나 상품이 삭제돼도 주문 내역·환불 금액·매출 정산이 정확해야 함 | 상품 테이블만 참조 |
+| ⑥ | 결제는 1차에서 **기존 사이트 상품 페이지로 이동** | 클라이언트 요청. 결제 금액은 결제하는 쪽 서버가 자기 DB로 계산해야 함 (화면에서 가격을 넘기면 위변조 가능) | 우리 사이트에서 기존 사이트로 가격을 넘기기 (보안상 불가) |
+| ⑦ | 상담은 실시간 채팅 대신 **1:1 문의 게시판 (글 + 댓글)** | 실시간 응답할 인력이 없음. 게시판은 답변이 늦어도 기록이 남음 | WebSocket 채팅, 네이버 톡톡 |
+| ⑧ | 문의글(`inquiry`) 1 : N 댓글(`inquiry_comment`), 댓글이 `inquiry_id` FK로 부모 참조 | 손님·관리자가 여러 번 주고받을 수 있게 | 답변 1개 컬럼 |
+| ⑨ | 첨부파일(`inquiry_attachment`)에 `inquiry_id` 필수 + `comment_id` 선택 | 본문/댓글 양쪽에 파일을 붙일 수 있음. 문의 상세에서 댓글 테이블을 거치지 않고 글 단위로 한 번에 조회하려고 **의도적 반정규화**. 정합성은 코드에서 댓글의 부모 글 id를 자동으로 넣어 보장 | inquiry_id/comment_id 중 하나만 채우기(완전 정규화), 테이블 2개로 분리 |
+| ⑩ | 문의는 **전부 비밀글**, 비회원은 **글 비밀번호(BCrypt)**로 조회 | 연락처·상호 등 개인정보 포함. 기존 사이트 입력 항목 + 비밀번호만 추가 | 공개글, 작성자 선택 |
 
 ### ERD (1차 범위)
 
@@ -90,6 +95,9 @@ erDiagram
     PRODUCT ||--o{ ORDER_ITEM : "주문됨"
     PRODUCT ||--o{ INQUIRY : "상품문의"
     MACHINE ||--o{ INQUIRY : "임대문의"
+    INQUIRY ||--o{ INQUIRY_COMMENT : "댓글"
+    INQUIRY ||--o{ INQUIRY_ATTACHMENT : "첨부 (본문+댓글 전체)"
+    INQUIRY_COMMENT ||--o{ INQUIRY_ATTACHMENT : "댓글 첨부"
     ORDERS ||--|{ ORDER_ITEM : "포함"
 
     MEMBER {
@@ -178,6 +186,8 @@ erDiagram
         bigint member_id FK
         bigint machine_id FK "임대문의일 때"
         bigint product_id FK "상품문의일 때"
+        varchar title
+        varchar password "비회원 글 비밀번호 (BCrypt)"
         varchar name
         varchar phone
         varchar email
@@ -187,7 +197,25 @@ erDiagram
         text content
         boolean privacy_agreed
         varchar status "RECEIVED/IN_PROGRESS/DONE"
-        text admin_memo
+        text admin_memo "관리자 내부 메모"
+        datetime created_at
+    }
+    INQUIRY_COMMENT {
+        bigint id PK
+        bigint inquiry_id FK
+        varchar writer_type "GUEST / ADMIN"
+        varchar writer_name
+        text content
+        datetime created_at
+    }
+    INQUIRY_ATTACHMENT {
+        bigint id PK
+        bigint inquiry_id FK "필수 (반정규화)"
+        bigint comment_id FK "본문 첨부면 NULL"
+        varchar original_name
+        varchar stored_name "서버 저장 파일명 (UUID)"
+        varchar content_type
+        bigint size
         datetime created_at
     }
 ```

@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { api } from '../api.js'
 import useFetch from '../useFetch.js'
 import { SubHeader } from '../components/Header.jsx'
 
 const CUPS = ['~30잔', '30~80잔', '80~150잔', '150잔+']
 const REGIONS = ['대전', '세종', '충남', '충북', '기타']
-const EMPTY = { company: '', name: '', phone: '', email: '', region: '', dailyCups: CUPS[1], content: '' }
+const EMPTY = { company: '', name: '', phone: '', email: '', region: '', dailyCups: CUPS[1], content: '', password: '' }
 
 export default function Rental() {
   const location = useLocation()
+  const navigate = useNavigate()
   const { data: machines } = useFetch(api.machines)
 
   const [form, setForm] = useState(EMPTY)
@@ -28,11 +29,14 @@ export default function Rental() {
     e.preventDefault()
     setResult(null)
     try {
-      // 문의는 종류(type)만 다르고 같은 API 로 접수한다
-      await api.createInquiry({ ...form, email: form.email || null, type: 'RENTAL', machineId, privacyAgreed })
-      setResult({ ok: true, text: '상담 신청이 접수되었습니다. 곧 연락드리겠습니다.' })
-      setForm(EMPTY)
-      setPrivacyAgreed(false)
+      // 문의는 종류(type)만 다르고 같은 API 로 접수한다 → 1:1 문의 게시판에 비밀글로 등록됨
+      const machine = machines?.find((m) => m.id === machineId)
+      const res = await api.createInquiry({
+        ...form, email: form.email || null, type: 'RENTAL', machineId, privacyAgreed,
+        title: `임대 상담 신청${machine ? ` (${machine.name})` : ''}`,
+      })
+      // 등록된 글로 이동 (답변은 이 글의 댓글로 달림)
+      navigate(`/inquiries/${res.id}`, { state: { password: form.password } })
     } catch (err) {
       setResult({ ok: false, text: err.message })
     }
@@ -88,6 +92,11 @@ export default function Rental() {
           </div>
           <div className="f"><b>문의 내용</b>
             <textarea className="input" name="content" rows="3" value={form.content} onChange={change} />
+          </div>
+          <div className="f">
+            <b>글 비밀번호 * <small style={{ fontWeight: 400, color: '#999' }}>(답변 확인용, 4~20자)</small></b>
+            <input className="input" name="password" type="password" required minLength={4} maxLength={20}
+                   value={form.password} onChange={change} />
           </div>
           <label className="check">
             <input type="checkbox" required checked={privacyAgreed} onChange={(e) => setPrivacyAgreed(e.target.checked)} />
