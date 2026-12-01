@@ -7,7 +7,7 @@
 
 ```
 coffeejjang/
-├── backend/   Spring Boot 4 (Java 17) — REST API, JPA, H2
+├── backend/   Spring Boot 4 (Java 17, Gradle) — REST API, JPA, H2
 └── frontend/  React 19 + Vite — 화면(SPA), React Router
 ```
 
@@ -66,7 +66,7 @@ POST /api/orders
 
 ```powershell
 cd backend
-.\mvnw.cmd spring-boot:run
+.\gradlew.bat bootRun
 ```
 
 - http://localhost:8081/api/home
@@ -104,7 +104,7 @@ docker compose down            # 종료
 | 파일 | 역할 |
 |---|---|
 | `docker-compose.yml` | 두 컨테이너를 묶어서 실행 |
-| `backend/Dockerfile` | JDK로 jar 빌드 → JRE 이미지에서 실행 (멀티 스테이지) |
+| `backend/Dockerfile` | Gradle로 jar 빌드 → JRE 이미지에서 실행 (멀티 스테이지) |
 | `frontend/Dockerfile` | Node로 React 빌드 → nginx 이미지에서 정적 파일 제공 |
 | `frontend/nginx.conf` | `/api` 백엔드 프록시 + React Router 새로고침 처리 |
 
