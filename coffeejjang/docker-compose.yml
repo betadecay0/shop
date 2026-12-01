@@ -1,0 +1,21 @@
+# 실행:  docker compose up -d --build
+# 접속:  http://localhost:8088
+# 종료:  docker compose down
+
+services:
+  backend:
+    build: ./backend
+    container_name: coffeejjang-backend
+    # 외부에 열지 않음. frontend(nginx)만 내부 네트워크로 접근.
+    expose:
+      - "8081"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: coffeejjang-frontend
+    ports:
+      - "8088:80"   # PC의 8088번 → 컨테이너 80번(nginx)
+    depends_on:
+      - backend
+    restart: unless-stopped
