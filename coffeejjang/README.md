@@ -1,0 +1,107 @@
+# 커피짱 (coffeejjang) — Spring Boot + React
+
+커피 원두·재료 쇼핑몰과 커피머신 무상임대 상담을 하나로 묶은 웹 서비스입니다.
+외주로 만든 Django 버전(`../store`)을 **Spring Boot REST API + React SPA** 구조로 다시 만들었습니다.
+
+## 구조
+
+```
+coffeejjang/
+├── backend/   Spring Boot 4 (Java 17) — REST API, JPA, H2
+└── frontend/  React 19 + Vite — 화면(SPA), React Router
+```
+
+```
+[브라우저] ──> React (5173) ──/api 프록시──> Spring Boot (8081) ──> H2 DB
+```
+
+### backend 패키지
+
+| 패키지 | 역할 |
+|---|---|
+| `domain` | JPA 엔티티: `Product`, `Machine`, `PurchaseOrder`, `OrderItem`, `RentalInquiry`, `Category`(enum) |
+| `repository` | Spring Data JPA 리포지토리 |
+| `service` | 주문/임대상담 비즈니스 로직 (`@Transactional`) |
+| `controller` | REST 컨트롤러 (`/api/**`) |
+| `dto` | 요청/응답 객체 (record) + Bean Validation |
+| `exception` | 전역 예외 처리 → `{"message": "..."}` JSON |
+| `config` | 시작 시 샘플 데이터 입력 (`DataInitializer`) |
+
+### frontend 폴더
+
+| 파일 | 역할 |
+|---|---|
+| `src/App.jsx` | URL ↔ 화면 연결 (라우팅) |
+| `src/api.js` | 백엔드 API 호출 함수 모음, 금액 포맷(`won`) |
+| `src/cart.jsx` | 장바구니 상태 (Context + localStorage) |
+| `src/useFetch.js` | API 로딩/에러 공통 훅 |
+| `src/components/` | 헤더, 하단 탭바, 상품 카드 |
+| `src/pages/` | 홈, 상품목록, 상품상세, 주문/결제, 주문완료, 임대상담 |
+| `src/wireframe.css` | 와이어프레임 스타일 (디자인 확정 후 교체) |
+
+## API
+
+| Method | URL | 설명 |
+|---|---|---|
+| GET | `/api/home` | 베스트 상품 4개 + 임대 머신 2개 |
+| GET | `/api/categories` | 카테고리 목록 |
+| GET | `/api/products?category=bean` | 상품 목록 (`all` 또는 생략 시 전체) |
+| GET | `/api/products/{id}` | 상품 상세 |
+| GET | `/api/machines` | 임대 가능 머신 목록 |
+| POST | `/api/orders` | 주문 생성 → 201 |
+| GET | `/api/orders/{id}` | 주문 조회 |
+| POST | `/api/rentals` | 임대 상담 신청 → 201 |
+| GET | `/api/rentals` | 상담 신청 목록 (관리자용) |
+
+주문 요청 예시. 가격은 받지 않고 **서버가 DB 가격으로 계산**합니다 (금액 위변조 방지).
+
+```json
+POST /api/orders
+{ "items": [{ "productId": 1, "quantity": 2, "option": "홀빈" }], "memo": "", "payMethod": "card" }
+```
+
+## 실행
+
+**backend** (Java 17)
+
+```powershell
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+
+- http://localhost:8081/api/home
+- H2 콘솔: http://localhost:8081/h2-console (JDBC URL `jdbc:h2:mem:coffeejjang`)
+- 8080은 이 PC의 Oracle이 쓰고 있어서 8081을 사용합니다.
+- `JAVA_HOME` 오류가 나면 JDK 폴더를 가리키게 고쳐야 합니다 (예: `C:\Users\USER\.jdks\corretto-17.0.10`).
+
+**frontend** (Node 22)
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+- http://localhost:5173
+- `/api` 요청은 Vite 프록시가 8081로 넘겨줍니다 (`vite.config.js`).
+
+## Django 버전과 비교
+
+| Django | Spring Boot + React |
+|---|---|
+| `store/data.py` 더미 데이터 | JPA 엔티티 + H2 DB (`DataInitializer`) |
+| `views.py` (HTML 렌더링) | `@RestController` (JSON 응답) |
+| `templates/*.html` | `pages/*.jsx` |
+| `_product_card.html`, `_header_sub.html` | `ProductCard.jsx`, `Header.jsx` |
+| `|won` 템플릿 필터 | `won()` 함수 |
+| 결제/임대 폼: 화면만 있음 | 실제 저장 + 입력값 검증 + 에러 메시지 |
+| — | 장바구니, 바로구매, 주문완료 화면 |
+
+## 다음 단계 (TODO)
+
+- [ ] 디자인 시안 적용 (`wireframe.css` 교체)
+- [ ] 회원/로그인 (Spring Security + JWT)
+- [ ] MySQL 전환, Docker Compose
+- [ ] GitHub Actions CI (빌드/테스트)
+- [ ] AI 기능: 사용량·예산 기반 머신 추천, 상담 내용 요약 (LLM API, Python FastAPI 연동)
+- [ ] API 테스트 코드 (MockMvc)
