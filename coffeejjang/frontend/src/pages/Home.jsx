@@ -32,10 +32,10 @@ export default function Home() {
         </section>
 
         <section className="sec">
-          <div className="sec-h"><b>무상임대 커피머신</b><Link to="/rental">상담신청 ›</Link></div>
+          <div className="sec-h"><b>무상임대 커피머신</b><Link to="/rental/apply">상담신청 ›</Link></div>
           <div className="grid">
             {data?.machines.map((m) => (
-              <Link key={m.id} className="card" to="/rental" state={{ machineId: m.id }}>
+              <Link key={m.id} className="card" to="/rental/apply" state={{ machineId: m.id }}>
                 <div className="img">
                   <em className="tagbox">무상임대</em>
                   {m.imageUrl ? <img src={m.imageUrl} alt={m.name} /> : <span>머신 이미지</span>}

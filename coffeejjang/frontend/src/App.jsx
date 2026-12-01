@@ -6,6 +6,7 @@ import Checkout from './pages/Checkout.jsx'
 import OrderComplete from './pages/OrderComplete.jsx'
 import OrderLookup from './pages/OrderLookup.jsx'
 import Rental from './pages/Rental.jsx'
+import RentalGuide from './pages/RentalGuide.jsx'
 import InquiryList from './pages/InquiryList.jsx'
 import InquiryWrite from './pages/InquiryWrite.jsx'
 import InquiryDetail from './pages/InquiryDetail.jsx'
@@ -25,7 +26,9 @@ export default function App() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/orders/complete" element={<OrderComplete />} />
         <Route path="/orders/lookup" element={<OrderLookup />} />
-        <Route path="/rental" element={<Rental />} />
+        <Route path="/rental" element={<RentalGuide />} />
+        {/* 기존 임대 상담 신청 폼 (안내 페이지의 [상담 신청하기]에서 연결) */}
+        <Route path="/rental/apply" element={<Rental />} />
         <Route path="/inquiries" element={<InquiryList />} />
         <Route path="/inquiries/new" element={<InquiryWrite />} />
         <Route path="/inquiries/:id" element={<InquiryDetail />} />

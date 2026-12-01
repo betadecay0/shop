@@ -170,3 +170,6 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; backgrou
 .card .img > img { object-fit: contain; background: #fff; }
 .mc small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .mc .img > img { object-fit: contain; background: #fff; }
+
+/* 무상임대 안내 이미지 */
+.guide-img { display: block; width: 100%; height: auto; }

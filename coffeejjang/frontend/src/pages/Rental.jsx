@@ -1,3 +1,5 @@
+// 임대 상담 신청 폼 (/rental/apply).
+// 무상임대 메뉴는 안내 이미지 페이지(RentalGuide, /rental)로 바뀌었고, 이 폼은 거기서 [상담 신청하기]로 연결된다.
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { api } from '../api.js'
