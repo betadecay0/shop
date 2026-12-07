@@ -1,5 +1,7 @@
 # ☕ 커피짱 (coffeejjang) — 원두·커피머신 쇼핑몰 리뉴얼
 
+[![CI/CD](https://github.com/betadecay0/shop/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/betadecay0/shop/actions/workflows/ci-cd.yml)
+
 원두커피·국산차 도매와 **에스프레소머신 무상임대**를 하는 업체의 쇼핑몰을 리뉴얼한 외주 프로젝트입니다.
 오래된 PHP 사이트(frameset, 비밀번호 없는 문의 폼)를 **Spring Boot REST API + React SPA + Docker** 구조로 다시 만들었습니다.
 
@@ -26,7 +28,7 @@
 | Backend | Java 17, Spring Boot 4, Spring Data JPA, Spring Security, Bean Validation, Gradle |
 | Frontend | React 19, React Router, Vite |
 | DB | MySQL 8.4 (테스트: H2) |
-| Infra | Docker Compose (nginx + Spring Boot + MySQL) |
+| Infra | Docker Compose (nginx + Spring Boot + MySQL), AWS Lightsail, GitHub Actions CI/CD |
 
 ## 구조
 
