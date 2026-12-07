@@ -87,6 +87,7 @@
 | ⑬ | 상품코드(`product.code`)는 **유일값(unique)이 아님**, 기존 사이트 URL(`legacy_url`) 저장 | 기존 사이트 데이터에 같은 코드를 쓰는 상품이 있음(tbag02, box03 등). 상품 식별은 id 로 하고, 코드는 표시용. 결제는 legacy_url 로 기존 사이트 이동(⑥) | 코드 unique + 중복 시 접미사 붙이기 |
 | ⑭ | 관리자가 올리는 상품·머신 이미지는 **서버 디스크**(uploads/catalog, Docker 볼륨), `/api/files/catalog/**` 로 공개 | 무료, 지금 구조 그대로. 파일명 UUID 라 캐시 길게. 비공개인 문의 첨부와 폴더·접근 방식 분리 | S3/R2 같은 클라우드 저장소 (서버 이전이 쉬우나 가입·키·비용) |
 | ⑮ | 상품·머신 **삭제 대신 숨김**(`visible=false`, soft delete) | 문의·주문이 상품을 참조하고 있어도 안전, 실수해도 되살릴 수 있음 | 완전 삭제 (연결된 데이터 처리 필요) |
+| ⑯ | CI/CD: GitHub Actions. push·PR 마다 백엔드 테스트·빌드 + 프론트 빌드, main 통과 시 **SSH 로 서버에서 git pull → docker compose up --build** | 서버 1대·소규모라 설정이 가장 단순. 테스트는 H2 프로필이라 CI 에 DB 불필요. 배포 전용 SSH 키, 배포 동시 실행 방지, 배포 후 헬스체크 | Actions 에서 이미지 빌드 → GHCR → 서버는 pull 만 (서버 부담↓, 설정↑) |
 
 ### ERD (1차 범위)
 
