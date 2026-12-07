@@ -73,6 +73,7 @@ jobs:
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           ssh -i ~/.ssh/deploy "$SSH_USER@$SSH_HOST" APP_DIR="$APP_DIR" 'bash -se' <<'EOF'
             set -euo pipefail
+            APP_DIR="${APP_DIR/#\~/$HOME}"     # ~/shop 처럼 넣어도 동작하게
             cd "$APP_DIR"
             git fetch --quiet origin main
             git reset --hard origin/main        # 서버에서 코드를 직접 고치지 않는다 (.env 는 Git 밖이라 유지)
