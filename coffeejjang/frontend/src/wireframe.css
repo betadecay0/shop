@@ -79,7 +79,7 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; backgrou
 .seg label:has(input:checked) { border: 2px solid #000; }
 .qty { border: 1px solid #ccc; padding: 10px 12px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
 .qty input { width: 60px; text-align: center; border: 1px solid #bbb; padding: 4px; }
-.dtabs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 6px solid #f0f0f0; border-bottom: 1px solid #ccc; }
+.dtabs { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 6px solid #f0f0f0; border-bottom: 1px solid #ccc; }
 .dtabs div { text-align: center; padding: 11px 0; color: #888; }
 .dtabs .on { color: #000; font-weight: 700; border-bottom: 2px solid #000; }
 .buybar { display: flex; gap: 6px; padding: 10px 12px; }
