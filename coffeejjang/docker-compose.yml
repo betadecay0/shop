@@ -1,0 +1,66 @@
+# 처음 한 번:  .env.example 을 복사해서 .env 를 만들고 비밀번호를 채운다
+# 실행:  docker compose up -d --build
+# 접속:  http://localhost:8088  (서버에서는 .env 의 WEB_PORT=80 → http://서버IP)
+# 종료:  docker compose down        (DB 데이터는 볼륨에 남음)
+# 주의:  docker compose down -v     (-v 를 붙이면 DB 데이터까지 삭제됨!)
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: coffeejjang-db
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      TZ: Asia/Seoul
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql   # 컨테이너를 지워도 데이터는 여기 남는다
+    # 이 PC(서버) 안에서만 접속 가능 (127.0.0.1). 외부 인터넷에는 열리지 않음.
+    # 로컬 개발(IntelliJ)에서 이 DB를 쓰려고 3308 로 연결 (3306·3307 은 다른 MySQL 이 사용 중)
+    ports:
+      - "127.0.0.1:${DB_PORT:-3308}:3306"
+    healthcheck:
+      # 127.0.0.1(TCP)로 확인: 첫 실행 초기화 중의 임시 서버(소켓 전용)를 "준비됨"으로 착각하지 않게
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: coffeejjang-backend
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_HOST: mysql
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      APP_UPLOAD_DIR: /app/uploads
+      ADMIN_ID: ${ADMIN_ID}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      TZ: Asia/Seoul
+    volumes:
+      - uploads:/app/uploads   # 문의 첨부파일 (컨테이너를 다시 만들어도 유지, 백업 대상)
+    depends_on:
+      mysql:
+        condition: service_healthy   # MySQL이 완전히 뜬 다음에 시작
+    # 외부에 열지 않음. frontend(nginx)만 내부 네트워크로 접근.
+    expose:
+      - "8081"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: coffeejjang-frontend
+    ports:
+      - "${WEB_PORT:-8088}:80"   # PC는 8088(3000 등은 다른 프로젝트가 사용), 서버는 .env 에서 80
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+  uploads:

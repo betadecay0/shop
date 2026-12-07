@@ -1,0 +1,343 @@
+{
+ "products": [
+  {
+   "category": "coffee-bean",
+   "code": "bean20",
+   "name": "다소미코티A ESPRESSO A 500g",
+   "price": 14000,
+   "summary": "최고급 100% 아라비카 원두(당일 볶은 원두를 블렌딩합니다)",
+   "details": [
+    "최고급 100% 아라비카 원두(당일 볶은 원두를 블렌딩합니다)"
+   ],
+   "imageUrl": "/images/products/p01.jpg",
+   "best": true,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTE2NiZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTgmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMDgmXyZzZWFyY2hfaXRlbT0=||"
+  },
+  {
+   "category": "coffee-bean",
+   "code": "bean23",
+   "name": "다소미플러스A PLUS A 500g",
+   "price": 12000,
+   "summary": "최고급100% 아라비카 원두(당일 볶은 원두를 블렌딩합니다)",
+   "details": [
+    "최고급100% 아라비카 원두(당일 볶은 원두를 블렌딩합니다)",
+    "최고급 100% 아라비카 원두"
+   ],
+   "imageUrl": "/images/products/p02.jpg",
+   "best": true,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTExOSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTgmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMDgmXyZzZWFyY2hfaXRlbT0=||"
+  },
+  {
+   "category": "coffee-bean",
+   "code": "tbag02",
+   "name": "헤이즐넛 추출용 Tbag",
+   "price": 13200,
+   "summary": "15g×10tbag 추출기 전용으로 사용되는 제품입니다.",
+   "details": [
+    "15g×10tbag 추출기 전용으로 사용되는 제품입니다."
+   ],
+   "imageUrl": "/images/products/p03.jpg",
+   "best": true,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTExNyZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTgmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMDgmXyZzZWFyY2hfaXRlbT0=||"
+  },
+  {
+   "category": "coffee-bean",
+   "code": "tbag01",
+   "name": "블루마운틴 추출용 Tbag",
+   "price": 13200,
+   "summary": "15g×10tbag 추출기 전용으로 사용되는 제품입니다.",
+   "details": [
+    "15g×10tbag 추출기 전용으로 사용되는 제품입니다."
+   ],
+   "imageUrl": "/images/products/p04.jpg",
+   "best": true,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTc2Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||"
+  },
+  {
+   "category": "coffee-bean",
+   "code": "tbag02",
+   "name": "블루마운틴 티백원두커피 100 Tbag",
+   "price": 22000,
+   "summary": "100% 아라비카 원두커피입니다.",
+   "details": [
+    "100% 아라비카 원두커피입니다.",
+    "100% 아라비카 원두커피 일회용 티백입니다."
+   ],
+   "imageUrl": "/images/products/p05.jpg",
+   "best": true,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTM2Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||"
+  },
+  {
+   "category": "coffee-bean",
+   "code": "tbag01",
+   "name": "헤이즐럿향 티백원두커피 100 Tbag",
+   "price": 22000,
+   "summary": "100% 아라비카 원두커피입니다.",
+   "details": [
+    "100% 아라비카 원두커피입니다.",
+    "100% 아라비카 원두커피 일회용 헤이즐넛 티백입니다."
+   ],
+   "imageUrl": "/images/products/p06.jpg",
+   "best": true,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTM1Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||"
+  },
+  {
+   "category": "coffee-bean",
+   "code": "box04",
+   "name": "다소미 미니박스(대) 블루마운틴",
+   "price": 7500,
+   "summary": "제품구성 : 34g (2g*35tbag)",
+   "details": [
+    "제품구성 : 34g (2g*35tbag)",
+    "100% 아라비카 원두커피 일회용 티백입니다."
+   ],
+   "imageUrl": "/images/products/p07.jpg",
+   "best": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTI4Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||"
+  },
+  {
+   "category": "coffee-bean",
+   "code": "box03",
+   "name": "다소미 미니박스(대) 헤이즐럿",
+   "price": 7500,
+   "summary": "제품구성 : 34g (2g*35tbag)",
+   "details": [
+    "제품구성 : 34g (2g*35tbag)",
+    "100% 아라비카 원두커피 일회용 티백입니다."
+   ],
+   "imageUrl": "/images/products/p08.jpg",
+   "best": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTI3Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||"
+  },
+  {
+   "category": "extractor",
+   "code": "machine02",
+   "name": "국산차 추출기[다솜코리아]",
+   "price": 220000,
+   "summary": "대용량 국산차 추출기",
+   "details": [
+    "대용량 국산차 추출기"
+   ],
+   "imageUrl": "/images/products/p09.jpg",
+   "best": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=94&goods_data=aWR4PTE3MCZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTMmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD05NCZfJnNlYXJjaF9pdGVtPQ==||"
+  },
+  {
+   "category": "extractor",
+   "code": "machine01",
+   "name": "원두커피 추출기",
+   "price": 220000,
+   "summary": "대용량 원두커피 추출기입니다.",
+   "details": [
+    "대용량 원두커피 추출기입니다.",
+    "대용량 국산차 추출기"
+   ],
+   "imageUrl": "/images/products/p10.jpg",
+   "best": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=94&goods_data=aWR4PTE2OSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTMmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD05NCZfJnNlYXJjaF9pdGVtPQ==||"
+  },
+  {
+   "category": "extractor",
+   "code": "machine02",
+   "name": "국산차 추출기",
+   "price": 220000,
+   "summary": "대용량 국산차 추출기",
+   "details": [
+    "대용량 국산차 추출기"
+   ],
+   "imageUrl": "/images/products/p11.jpg",
+   "best": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=94&goods_data=aWR4PTE2OCZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTMmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD05NCZfJnNlYXJjaF9pdGVtPQ==||"
+  },
+  {
+   "category": "coffee-box",
+   "code": "box06",
+   "name": "블루마운틴 브랜드 티백 원두커피 2g×35Tbag×30개(미니박스, 대)",
+   "price": 175000,
+   "summary": "블루마운틴 브랜드 티백 원두커피 : 2g×35Tbag×30개(미니박스, 대)",
+   "details": [
+    "블루마운틴 브랜드 티백 원두커피 : 2g×35Tbag×30개(미니박스, 대)",
+    "실제 판매가는 195,000원입니다. 할인판매합니다."
+   ],
+   "imageUrl": "/images/products/p12.jpg",
+   "best": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ4Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||"
+  },
+  {
+   "category": "coffee-box",
+   "code": "box05",
+   "name": "헤이즐넛향 티백원두커피 2g×35Tbag×30개(미니박스,대)",
+   "price": 175000,
+   "summary": "헤이즐럿향 티백 원두커피 : 2g×35Tbag×30개(미니박스,대)",
+   "details": [
+    "헤이즐럿향 티백 원두커피 : 2g×35Tbag×30개(미니박스,대)",
+    "실제 판매가는 195,000원입니다. 할인판매합니다."
+   ],
+   "imageUrl": "/images/products/p13.jpg",
+   "best": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ3Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||"
+  },
+  {
+   "category": "coffee-box",
+   "code": "box04",
+   "name": "블루마운틴 브랜드 티백원두커피 2g×17Tbag×45개(미니박스,소)",
+   "price": 141000,
+   "summary": "블루마운틴 브랜드 티백 원두커피 : 2g×17Tbag×45개(미니박스,소)",
+   "details": [
+    "블루마운틴 브랜드 티백 원두커피 : 2g×17Tbag×45개(미니박스,소)",
+    "실제 판매가는 157,500원입니다. 할인판매합니다."
+   ],
+   "imageUrl": "/images/products/p14.jpg",
+   "best": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ2Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||"
+  },
+  {
+   "category": "coffee-box",
+   "code": "box03",
+   "name": "헤이즐넛향 티백 원두커피 2g×17Tbag×45개(미니박스, 소)",
+   "price": 141000,
+   "summary": "헤이즐럿향 티백 원두커피 : 2g×17Tbag×45개(미니박스, 소)",
+   "details": [
+    "헤이즐럿향 티백 원두커피 : 2g×17Tbag×45개(미니박스, 소)",
+    "박스판매입니다. 실제판매가는 157,500원입니다. 할인판매합니다."
+   ],
+   "imageUrl": "/images/products/p15.jpg",
+   "best": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ1Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||"
+  },
+  {
+   "category": "coffee-box",
+   "code": "box02",
+   "name": "블루마운틴브랜드 티백 원두커피 박스판매 2g×70Tbag×10봉",
+   "price": 120000,
+   "summary": "블루마운틴브랜드 티백 원두커피 : 2g×70Tbag×10봉",
+   "details": [
+    "블루마운틴브랜드 티백 원두커피 : 2g×70Tbag×10봉",
+    "소비자가 120,000원입니다. 할인판매 상품입니다."
+   ],
+   "imageUrl": "/images/products/p16.jpg",
+   "best": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ0Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||"
+  },
+  {
+   "category": "coffee-box",
+   "code": "box01",
+   "name": "헤즐넛향 티백 원두커피 박스판매 2g×70Tbag×10봉",
+   "price": 120000,
+   "summary": "헤이즐럿향 티백 원두커피 : 2g×70Tbag×10봉",
+   "details": [
+    "헤이즐럿향 티백 원두커피 : 2g×70Tbag×10봉",
+    "소비자가 120,000원입니다. 할인판매 상품입니다"
+   ],
+   "imageUrl": "/images/products/p17.jpg",
+   "best": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQxJl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||"
+  },
+  {
+   "category": "tea-bulk",
+   "code": "tea07",
+   "name": "수국차 추출용5g × 10티백",
+   "price": 13000,
+   "summary": "구성(1봉지) : 50g (5g x 10티백) - 본 상품은 Box (15봉지) 단위로 구매시 대용량추출기(220,000원)을 165,000원에 판매합니다.",
+   "details": [
+    "구성(1봉지) : 50g (5g x 10티백) - 본 상품은 Box (15봉지) 단위로 구매시 대용량추출기(220,000원)을 165,000원에 판매합니다.",
+    "대용량 추출용 수국차입니다"
+   ],
+   "imageUrl": "/images/products/p18.jpg",
+   "best": true,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=103&goods_data=aWR4PTYyJl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89MyZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwMyZfJnNlYXJjaF9pdGVtPQ==||"
+  },
+  {
+   "category": "tea-bulk",
+   "code": "tea06",
+   "name": "연잎차 추출용 4.5g × 8티백",
+   "price": 13000,
+   "summary": "구성(1봉지) : 36g (4.5g x 8티백) - 본 상품은 Box (15봉지) 단위로 구매시 대용량추출기(220,000원)을 165,000원에 판매합니다.",
+   "details": [
+    "구성(1봉지) : 36g (4.5g x 8티백) - 본 상품은 Box (15봉지) 단위로 구매시 대용량추출기(220,000원)을 165,000원에 판매합니다.",
+    "대용량 국산차 추출용입니다"
+   ],
+   "imageUrl": "/images/products/p19.jpg",
+   "best": true,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=103&goods_data=aWR4PTYwJl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89MyZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwMyZfJnNlYXJjaF9pdGVtPQ==||"
+  },
+  {
+   "category": "tea-bulk",
+   "code": "tea21",
+   "name": "다소미수국차 일회용티백(100ea)",
+   "price": 14000,
+   "summary": "구성(1박스) : 120g (1.2g x 100티백) - 수국(국산) 12%, 메밀(중국)88%",
+   "details": [
+    "구성(1박스) : 120g (1.2g x 100티백) - 수국(국산) 12%, 메밀(중국)88%"
+   ],
+   "imageUrl": "/images/products/p20.jpg",
+   "best": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=103&goods_data=aWR4PTU3Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89MyZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwMyZfJnNlYXJjaF9pdGVtPQ==||"
+  },
+  {
+   "category": "etc",
+   "code": "etc02",
+   "name": "설탕미니바(3g*200ea)",
+   "price": 2500,
+   "summary": "삼양사 미니바설탕입니다.",
+   "details": [
+    "삼양사 미니바설탕입니다.",
+    "커피, 국산차에 간편하게 사용할 수 있는 미니바 설탕입니다."
+   ],
+   "imageUrl": "/images/products/p21.jpg",
+   "best": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=68&goods_data=aWR4PTE3MiZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTEmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD02OCZfJnNlYXJjaF9pdGVtPQ==||"
+  }
+ ],
+ "machines": [
+  {
+   "name": "DSK-DM200",
+   "summary": "ㆍModern 스타일 디자인 ㆍ아이콘 방식 LCD 디스플레이 ㆍ순간가열식 고성능 히터블럭 ㆍ이중 미세필터 전자동 브로워ㆍ자석에 의한 부드러운 노즐 슬라이딩 ㆍ Damper 장착으로 동작음 최소화 ㆍBy Pass 기능 ㆍ마이콤 자가진단 시스템",
+   "imageUrl": "/images/machines/m01.jpg",
+   "visible": true,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4NSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+  },
+  {
+   "name": "VENUSTA-MASTER",
+   "summary": "P R E M I U M ESPRESSO MACHINE",
+   "imageUrl": "/images/machines/m02.jpg",
+   "visible": true,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4NCZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+  },
+  {
+   "name": "원두커피머신(VENUSTA HQ)",
+   "summary": "P R E M I U M ESPRESSO MACHINE",
+   "imageUrl": "/images/machines/m03.jpg",
+   "visible": true,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4MyZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+  },
+  {
+   "name": "원두커피머신(DSK-LX700)",
+   "summary": "P R E M I U M ESPRESSO MACHINE",
+   "imageUrl": "/images/machines/m04.jpg",
+   "visible": true,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4MiZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+  },
+  {
+   "name": "원두커피머신(DSK-118-FE)",
+   "summary": "P R E M I U M ESPRESSO MACHINE",
+   "imageUrl": "/images/machines/m05.jpg",
+   "visible": true,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4MSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+  },
+  {
+   "name": "원두커피머신(DSK-C10-FA)",
+   "summary": "단종",
+   "imageUrl": "/images/machines/m06.jpg",
+   "visible": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4MCZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+  },
+  {
+   "name": "원두커피머신임대용(DSK-F04)",
+   "summary": "단종",
+   "imageUrl": "/images/machines/m07.jpg",
+   "visible": false,
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE3OSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+  }
+ ]
+}

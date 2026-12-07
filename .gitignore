@@ -4,3 +4,8 @@ __pycache__/
 db.sqlite3
 .env
 .vscode/
+.idea/
+*.iml
+
+# 첨부파일 업로드 폴더 (어느 위치에서 실행해도)
+uploads/
