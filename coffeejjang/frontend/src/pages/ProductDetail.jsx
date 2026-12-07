@@ -39,7 +39,6 @@ export default function ProductDetail() {
         <div className="dtabs">
           <div className="on">상세정보</div>
           <Link to={`/inquiries/new?productId=${product.id}`}>상품문의</Link>
-          <div>배송·교환</div>
         </div>
         <div className="detail" style={{ padding: 14 }}>
           {product.detailHtml

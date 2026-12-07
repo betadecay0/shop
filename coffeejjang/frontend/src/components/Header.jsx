@@ -13,7 +13,6 @@ export function MainHeader() {
         <img src="/logo.png" alt="(주)다솜코리아 - 원두커피, 머신, 커피재료 전문유통기업" />
       </Link>
       <div className="actions">
-        <span className="ico">검색</span>
         <CartIcon />
       </div>
     </header>
