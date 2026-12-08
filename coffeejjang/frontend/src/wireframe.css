@@ -197,3 +197,6 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; backgrou
 .img-cell button { position: absolute; top: 2px; right: 2px; border: none; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; cursor: pointer; padding: 1px 5px; }
 .img-cell button.main { top: auto; bottom: 2px; right: 2px; }
 .img-cell.add { border-style: dashed; color: #666; cursor: pointer; font: inherit; font-size: 12px; }
+
+/* 홈 퀵메뉴 아이콘 (기존 사이트 아이콘) */
+.quick img { display: block; width: 60px; height: 60px; margin: 0 auto 6px; }
