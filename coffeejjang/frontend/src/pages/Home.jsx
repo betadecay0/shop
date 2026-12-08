@@ -14,12 +14,12 @@ export default function Home() {
       <main>
         <div className="img banner"><span>메인 배너 (슬라이드)<br />카피 + [임대 상담 신청] 버튼</span></div>
 
-        {/* 기존 사이트 퀵메뉴: 무상임대 / 대용량추출기 / 재료구매 / 전화상담 */}
+        {/* 기존 사이트 퀵메뉴 (아이콘도 기존 사이트 것): 무상임대 / 대용량추출기 / 재료구매 / 임대및 구매문의 */}
         <div className="quick">
-          <Link to="/rental"><i></i>무상임대</Link>
-          <Link to="/products?category=extractor"><i></i>대용량추출기</Link>
-          <Link to="/products?category=coffee"><i></i>재료구매</Link>
-          <a href="tel:07043350118"><i></i>전화상담</a>
+          <Link to="/rental"><img src="/images/quick/rental.png" alt="" />무상임대</Link>
+          <Link to="/products?category=extractor"><img src="/images/quick/extractor.png" alt="" />대용량추출기</Link>
+          <Link to="/products?category=coffee"><img src="/images/quick/material.png" alt="" />재료구매</Link>
+          <Link to="/inquiries/new"><img src="/images/quick/inquiry.png" alt="" />임대·구매문의</Link>
         </div>
 
         {error && <p className="msg">{error}</p>}
