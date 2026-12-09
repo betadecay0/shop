@@ -41,7 +41,7 @@ export default function Rental() {
         title: `임대 상담 신청${machine ? ` (${machine.name})` : ''}`,
       })
       // 등록된 글로 이동 (답변은 이 글의 댓글로 달림)
-      navigate(`/inquiries/${res.id}`, { state: { password: form.password } })
+      navigate(`/inquiries/${res.id}`, { replace: true, state: { password: form.password } }) // 뒤로가기로 신청폼에 다시 오지 않게
     } catch (err) {
       setResult({ ok: false, text: err.message })
     }
