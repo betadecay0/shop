@@ -32,7 +32,7 @@ public class DataInitializer implements CommandLineRunner {
     /** seed/catalog.json 형식 */
     record Catalog(List<SeedProduct> products, List<SeedMachine> machines) {}
     record SeedProduct(String category, String code, String name, int price, String summary, List<String> details,
-                       String imageUrl, boolean best, String legacyUrl) {}
+                       String imageUrl, List<String> detailImages, boolean best, String legacyUrl) {}
     record SeedMachine(String name, String summary, String imageUrl, boolean visible, String legacyUrl) {}
 
     private final CategoryRepository categoryRepository;
@@ -51,15 +51,14 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) throws IOException {
-        if (categoryRepository.count() > 0 && machineRepository.count() > 0) {
-            return;
-        }
         Catalog catalog;
         try (InputStream in = new ClassPathResource("seed/catalog.json").getInputStream()) {
             catalog = objectMapper.readValue(in, Catalog.class);
         }
         if (categoryRepository.count() == 0) {
             seedProducts(catalog.products());
+        } else {
+            backfillDetailImages(catalog.products());
         }
         if (machineRepository.count() == 0) {
             seedMachines(catalog.machines());
@@ -88,8 +87,29 @@ public class DataInitializer implements CommandLineRunner {
             if (p.imageUrl() != null) {
                 product.addImage(p.imageUrl());
             }
+            if (p.detailImages() != null) {
+                product.replaceDetailImages(p.detailImages());
+            }
             productRepository.save(product);
         }
+    }
+
+    /**
+     * 상세 이미지가 생기기 전에 만들어진 DB(로컬·서버)에 한 번만 채운다.
+     * 상품 코드가 겹칠 수 있어서(설계 결정 ⑬) 기존 사이트 주소(legacyUrl)로 짝을 맞춘다.
+     */
+    private void backfillDetailImages(List<SeedProduct> products) {
+        List<Product> saved = productRepository.findAll();
+        if (saved.stream().anyMatch(p -> !p.getDetailImages().isEmpty())) {
+            return;
+        }
+        Map<String, List<String>> byUrl = new HashMap<>();
+        products.stream().filter(p -> p.legacyUrl() != null && p.detailImages() != null)
+                .forEach(p -> byUrl.put(p.legacyUrl(), p.detailImages()));
+        saved.forEach(p -> {
+            List<String> urls = byUrl.get(p.getLegacyUrl());
+            if (urls != null) p.replaceDetailImages(urls);
+        });
     }
 
     private void seedMachines(List<SeedMachine> machines) {
