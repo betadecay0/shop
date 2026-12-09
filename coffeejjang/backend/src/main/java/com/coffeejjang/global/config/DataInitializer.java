@@ -33,7 +33,8 @@ public class DataInitializer implements CommandLineRunner {
     record Catalog(List<SeedProduct> products, List<SeedMachine> machines) {}
     record SeedProduct(String category, String code, String name, int price, String summary, List<String> details,
                        String imageUrl, List<String> detailImages, boolean best, String legacyUrl) {}
-    record SeedMachine(String name, String summary, String imageUrl, boolean visible, String legacyUrl) {}
+    record SeedMachine(String name, String summary, String imageUrl, boolean visible, String legacyUrl,
+                       List<String> description, List<String> detailImages) {}
 
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
@@ -62,6 +63,8 @@ public class DataInitializer implements CommandLineRunner {
         }
         if (machineRepository.count() == 0) {
             seedMachines(catalog.machines());
+        } else {
+            backfillMachineDetails(catalog.machines());
         }
     }
 
@@ -115,7 +118,30 @@ public class DataInitializer implements CommandLineRunner {
     private void seedMachines(List<SeedMachine> machines) {
         int order = 0;
         for (SeedMachine m : machines) {
-            machineRepository.save(new Machine(m.name(), m.summary(), m.imageUrl(), m.visible(), ++order));
+            Machine machine = new Machine(m.name(), m.summary(), m.imageUrl(), m.visible(), ++order);
+            describe(machine, m);
+            machineRepository.save(machine);
+        }
+    }
+
+    private void describe(Machine machine, SeedMachine seed) {
+        machine.describe(detailHtml(seed.description()), seed.detailImages() == null ? List.of() : seed.detailImages());
+    }
+
+    /**
+     * 설명·상세 이미지가 생기기 전에 만들어진 DB 에 한 번만 채운다.
+     * 머신 이름으로 짝을 맞추고, 이름을 바꿨으면 이미지 경로로 찾는다.
+     */
+    private void backfillMachineDetails(List<SeedMachine> seeds) {
+        List<Machine> saved = machineRepository.findAll();
+        if (saved.stream().anyMatch(m -> m.getDetailHtml() != null || !m.getDetailImages().isEmpty())) {
+            return;
+        }
+        for (Machine machine : saved) {
+            seeds.stream()
+                    .filter(s -> s.name().equals(machine.getName()) || s.imageUrl().equals(machine.getImageUrl()))
+                    .findFirst()
+                    .ifPresent(s -> describe(machine, s));
         }
     }
 

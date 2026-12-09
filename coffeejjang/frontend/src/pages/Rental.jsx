@@ -17,6 +17,7 @@ export default function Rental() {
 
   const [form, setForm] = useState(EMPTY)
   const [machineId, setMachineId] = useState(location.state?.machineId ?? null)
+  const [showDetail, setShowDetail] = useState(false) // [상세보기] 펼침
   const [privacyAgreed, setPrivacyAgreed] = useState(false)
   const [result, setResult] = useState(null) // { ok, text }
 
@@ -24,6 +25,8 @@ export default function Rental() {
   useEffect(() => {
     if (machines?.length && machineId == null) setMachineId(machines[0].id)
   }, [machines, machineId])
+
+  const selected = machines?.find((m) => m.id === machineId)
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
@@ -48,7 +51,26 @@ export default function Rental() {
     <>
       <SubHeader title="커피머신 임대 상담" />
       <form onSubmit={submit}>
-        <div className="img rhero"><span>에스프레소머신 무상임대 안내<br />(설치 · A/S · 머신 추천)</span></div>
+        {/* 선택한 머신 설명 (기존 사이트 상품 설명) + [상세보기] 로 제품상세 이미지 */}
+        {selected ? (
+          <div className="mdesc">
+            <b className="mdesc-name">{selected.name}</b>
+            {selected.detailHtml
+              // 초기 데이터는 서버에서 이스케이프한 목록 HTML
+              ? <div className="detail" dangerouslySetInnerHTML={{ __html: selected.detailHtml }} />
+              : selected.summary && <p className="mdesc-sum">{selected.summary}</p>}
+            {selected.detailImages?.length > 0 && (
+              <button type="button" className="btn" onClick={() => setShowDetail(!showDetail)}>
+                {showDetail ? '상세보기 닫기 ▲' : '상세보기 ▼'}
+              </button>
+            )}
+            {showDetail && selected.detailImages.map((src) => (
+              <img key={src} src={src} alt="" loading="lazy" className="mdesc-img" />
+            ))}
+          </div>
+        ) : (
+          <div className="img rhero"><span>에스프레소머신 무상임대 안내<br />(설치 · A/S · 머신 추천)</span></div>
+        )}
 
         <div className="sec" style={{ border: 'none', paddingBottom: 8 }}>
           <div className="sec-h"><b>관심 머신 선택</b></div>
@@ -56,9 +78,10 @@ export default function Rental() {
         <div className="hscroll">
           {machines?.map((m) => (
             <label className="mc" key={m.id}>
-              <input type="radio" name="machine" checked={machineId === m.id} onChange={() => setMachineId(m.id)} />
+              <input type="radio" name="machine" checked={machineId === m.id}
+                     onChange={() => { setMachineId(m.id); setShowDetail(false) }} />
               <div className="img">{m.imageUrl && <img src={m.imageUrl} alt={m.name} />}</div>
-              <b>{m.name}</b><small>{m.summary}</small>
+              <b>{m.name}</b>
             </label>
           ))}
         </div>
