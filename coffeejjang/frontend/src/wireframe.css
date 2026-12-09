@@ -47,8 +47,13 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; backgrou
 .banner .dots { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
 .banner .dots button { width: 7px; height: 7px; padding: 0; border: none; border-radius: 50%; background: rgba(255,255,255,.45); cursor: pointer; }
 .banner .dots button.on { background: #fff; }
-.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px 14px 16px; text-align: center; font-size: 12px; }
-.quick i { display: block; width: 48px; height: 48px; border: 1px solid #999; margin: 0 auto 5px; background: #f4f4f4; }
+.quick { display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 8px 18px; text-align: center; }
+.quick a { display: flex; flex-direction: column; align-items: center; gap: 2px; color: #222; position: relative; }
+.quick a + a::before { content: ""; position: absolute; left: 0; top: 14px; height: 40px; border-left: 1px solid #eee; }
+.quick .qi { width: 58px; height: 58px; border-radius: 50%; background: #f4ebe1; color: #4a3426; display: grid; place-items: center; margin-bottom: 6px; transition: background .15s; }
+.quick a:hover .qi { background: #ead9c6; }
+.quick b { font-size: 12.5px; font-weight: 600; letter-spacing: -.2px; }
+.quick small { font-size: 11px; color: #888; }
 .call { margin: 0 14px 14px; border: 1px solid #bbb; padding: 12px; display: flex; justify-content: space-between; align-items: center; }
 .foot { background: #f4f4f4; padding: 16px 14px; color: #888; font-size: 11px; line-height: 1.7; }
 
@@ -214,4 +219,3 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; backgrou
 .img-cell.add { border-style: dashed; color: #666; cursor: pointer; font: inherit; font-size: 12px; }
 
 /* 홈 퀵메뉴 아이콘 (기존 사이트 아이콘) */
-.quick img { display: block; width: 60px; height: 60px; margin: 0 auto 6px; }
