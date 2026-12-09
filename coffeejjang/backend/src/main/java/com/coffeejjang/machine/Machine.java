@@ -1,5 +1,8 @@
 package com.coffeejjang.machine;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.*;
 
 /**
@@ -21,8 +24,16 @@ public class Machine {
 
     private String imageUrl;
 
+    /** 특징 문구 목록 HTML (기존 사이트 상품 설명. 초기 데이터는 이스케이프해서 넣음) */
     @Lob
     private String detailHtml;
+
+    /** [상세보기] 를 누르면 나오는 제품상세 이미지 경로 (기존 사이트 '제품상세보기') */
+    @ElementCollection
+    @CollectionTable(name = "machine_detail_image", joinColumns = @JoinColumn(name = "machine_id"))
+    @OrderColumn(name = "sort_order")
+    @Column(name = "url", nullable = false, length = 255)
+    private List<String> detailImages = new ArrayList<>();
 
     private boolean visible = true;
 
@@ -57,11 +68,19 @@ public class Machine {
         return old;
     }
 
+    /** 설명 문구와 상세 이미지 (초기 데이터용) */
+    public void describe(String detailHtml, List<String> detailImages) {
+        this.detailHtml = detailHtml;
+        this.detailImages.clear();
+        this.detailImages.addAll(detailImages);
+    }
+
     public Long getId() { return id; }
     public String getName() { return name; }
     public String getSummary() { return summary; }
     public String getImageUrl() { return imageUrl; }
     public String getDetailHtml() { return detailHtml; }
+    public List<String> getDetailImages() { return detailImages; }
     public boolean isVisible() { return visible; }
     public int getSortOrder() { return sortOrder; }
 }

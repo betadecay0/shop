@@ -365,49 +365,122 @@
    "summary": "ㆍModern 스타일 디자인 ㆍ아이콘 방식 LCD 디스플레이 ㆍ순간가열식 고성능 히터블럭 ㆍ이중 미세필터 전자동 브로워ㆍ자석에 의한 부드러운 노즐 슬라이딩 ㆍ Damper 장착으로 동작음 최소화 ㆍBy Pass 기능 ㆍ마이콤 자가진단 시스템",
    "imageUrl": "/images/machines/m01.jpg",
    "visible": true,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4NSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4NSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||",
+   "description": [
+    "Modern 스타일 디자인",
+    "아이콘 방식 LCD 디스플레이",
+    "순간가열식 고성능 히터블럭",
+    "이중 미세필터 전자동 브로워",
+    "자석에 의한 부드러운 노즐 슬라이딩",
+    "Damper 장착으로 동작음 최소화",
+    "By Pass 기능",
+    "마이콤 자가진단 시스템"
+   ],
+   "detailImages": [
+    "/images/machines/detail/m01-1.jpg"
+   ]
   },
   {
    "name": "VENUSTA-MASTER",
    "summary": "P R E M I U M ESPRESSO MACHINE",
    "imageUrl": "/images/machines/m02.jpg",
    "visible": true,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4NCZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4NCZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||",
+   "description": [
+    "크리스탈 3D 입체패턴의 고급형 디자인",
+    "10가지 선택 버튼의 다양한 커피 메뉴",
+    "유럽형 캐니스터 장착 및 최신형 믹싱시스템 적용",
+    "대용량 리얼 보일러 장착으로 연속판매 능력 강화",
+    "편리한 자동 세척 및 온도유지 Warming 기능",
+    "7oz/ 9oz/ 12oz 사용컵에 따라 세팅값 자동설정",
+    "사용이 편리한 보조 컵받이 장착",
+    "부드럽고 풍부한 베리에이션 커피 (MASTER-S모델)"
+   ],
+   "detailImages": [
+    "/images/machines/detail/m02-1.jpg"
+   ]
   },
   {
    "name": "원두커피머신(VENUSTA HQ)",
    "summary": "P R E M I U M ESPRESSO MACHINE",
    "imageUrl": "/images/machines/m03.jpg",
    "visible": true,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4MyZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4MyZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||",
+   "description": [
+    "세련된 고광택 Chrom 디자인",
+    "아이콘 방식 LCD 디스플레이",
+    "순간가열식 고성능 히터블럭",
+    "이중 미세필터 전자동 브로워",
+    "강력한 스팀 기능",
+    "음료량 조절 회전 조그다이얼",
+    "완벽한 제품관리를 위한 Descale 기능",
+    "컵감지 센서 기능"
+   ],
+   "detailImages": [
+    "/images/machines/detail/m03-1.jpg"
+   ]
   },
   {
    "name": "원두커피머신(DSK-LX700)",
    "summary": "P R E M I U M ESPRESSO MACHINE",
    "imageUrl": "/images/machines/m04.jpg",
    "visible": true,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4MiZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4MiZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||",
+   "description": [
+    "슬립형 Size 디자인",
+    "2 in 1 시스템 (원두 & 파우더 사용)",
+    "그래픽 LCD 디스플레이",
+    "저속형 고성능 그라인더 시스템",
+    "대용량 스핀들 구동 브로워 장착",
+    "특수 폴리셀폰 재질의 고강/ 고내열 고압밸브",
+    "By pass 기능",
+    "TWO 코인기능"
+   ],
+   "detailImages": [
+    "/images/machines/detail/m04-1.jpg"
+   ]
   },
   {
    "name": "원두커피머신(DSK-118-FE)",
    "summary": "P R E M I U M ESPRESSO MACHINE",
    "imageUrl": "/images/machines/m05.jpg",
    "visible": true,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4MSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4MSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||",
+   "description": [
+    "블랙/ 실버 투톤의 고급스런 디자인",
+    "그래픽 LCD 디스플레이",
+    "저속형 고성능 그라인더 시스템",
+    "7단계 그라인더 입자조절 기능",
+    "특수 폴리셀폰 재질의 고강/ 고내열 고압밸브",
+    "일정한 원두량 제어 (Encoder Sensing)",
+    "이중 미세필터 적용",
+    "마이콤 자가진단 시스템"
+   ],
+   "detailImages": [
+    "/images/machines/detail/m05-1.jpg"
+   ]
   },
   {
    "name": "원두커피머신(DSK-C10-FA)",
    "summary": "단종",
    "imageUrl": "/images/machines/m06.jpg",
    "visible": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4MCZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE4MCZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||",
+   "description": [],
+   "detailImages": [
+    "/images/machines/detail/m06-1.jpg"
+   ]
   },
   {
    "name": "원두커피머신임대용(DSK-F04)",
    "summary": "단종",
    "imageUrl": "/images/machines/m07.jpg",
    "visible": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE3OSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=115&goods_data=aWR4PTE3OSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTcmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMTUmXyZzZWFyY2hfaXRlbT0=||",
+   "description": [],
+   "detailImages": [
+    "/images/machines/detail/m07-1.jpg"
+   ]
   }
  ]
 }

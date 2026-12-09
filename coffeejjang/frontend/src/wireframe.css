@@ -108,6 +108,12 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; backgrou
 
 /* 임대 상담 */
 .rhero { height: 160px; border-left: none; border-right: none; }
+.mdesc { padding: 16px 14px 4px; border-bottom: 1px solid #eee; }
+.mdesc-name { display: block; font-size: 16px; margin-bottom: 6px; }
+.mdesc .detail ul { margin: 0 0 12px; font-size: 13px; }
+.mdesc-sum { margin: 0 0 12px; color: #666; font-size: 13px; }
+.mdesc .btn { width: 100%; margin-bottom: 12px; }
+.mdesc-img { display: block; width: calc(100% + 28px); margin: 0 -14px; height: auto; }
 .hscroll { display: flex; gap: 8px; padding: 0 14px 14px; overflow-x: auto; }
 .mc { flex-shrink: 0; width: 130px; border: 1px solid #bbb; padding: 8px; cursor: pointer; }
 .mc:has(input:checked) { border: 2px solid #000; }
