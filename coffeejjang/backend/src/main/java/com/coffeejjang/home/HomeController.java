@@ -1,5 +1,6 @@
 package com.coffeejjang.home;
 
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -20,6 +21,7 @@ public class HomeController {
     }
 
     @GetMapping("/api/home")
+    @Transactional(readOnly = true) // 머신 상세 이미지(지연 로딩)까지 DTO 로 옮긴다
     public HomeDto home() {
         return new HomeDto(
                 productService.bestProducts(),
