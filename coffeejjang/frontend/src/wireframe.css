@@ -41,7 +41,12 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; backgrou
 .card .m { color: #999; font-size: 11px; }
 
 /* 메인 */
-.banner { margin: 12px 14px; height: 180px; }
+.banner { position: relative; margin: 12px 14px; height: 180px; overflow: hidden; background: #2a1d15; }
+.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
+.banner img.on { opacity: 1; }
+.banner .dots { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+.banner .dots button { width: 7px; height: 7px; padding: 0; border: none; border-radius: 50%; background: rgba(255,255,255,.45); cursor: pointer; }
+.banner .dots button.on { background: #fff; }
 .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px 14px 16px; text-align: center; font-size: 12px; }
 .quick i { display: block; width: 48px; height: 48px; border: 1px solid #999; margin: 0 auto 5px; background: #f4f4f4; }
 .call { margin: 0 14px 14px; border: 1px solid #bbb; padding: 12px; display: flex; justify-content: space-between; align-items: center; }

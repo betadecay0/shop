@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api.js'
 import useFetch from '../useFetch.js'
@@ -12,7 +13,7 @@ export default function Home() {
     <>
       <MainHeader />
       <main>
-        <div className="img banner"><span>메인 배너 (슬라이드)<br />카피 + [임대 상담 신청] 버튼</span></div>
+        <Banner />
 
         {/* 기존 사이트 퀵메뉴 (아이콘도 기존 사이트 것): 무상임대 / 대용량추출기 / 재료구매 / 임대및 구매문의 */}
         <div className="quick">
@@ -63,5 +64,32 @@ export default function Home() {
       </main>
       <TabBar />
     </>
+  )
+}
+
+/** 메인 배너: 기존 사이트 슬라이드 이미지 2장을 4초마다 넘긴다. 누르면 무상임대 안내로. */
+const BANNERS = ['/images/banner/main01.jpg', '/images/banner/main02.jpg']
+
+function Banner() {
+  const [index, setIndex] = useState(0)
+
+  useEffect(() => {
+    const timer = setInterval(() => setIndex(i => (i + 1) % BANNERS.length), 4000)
+    return () => clearInterval(timer)
+  }, [])
+
+  return (
+    <div className="banner">
+      <Link to="/rental" aria-label="무상임대 안내">
+        {BANNERS.map((src, i) => (
+          <img key={src} src={src} alt={i === 0 ? '진한 에스프레소를 느껴보세요' : ''} className={i === index ? 'on' : ''} />
+        ))}
+      </Link>
+      <div className="dots">
+        {BANNERS.map((src, i) => (
+          <button key={src} type="button" className={i === index ? 'on' : ''} onClick={() => setIndex(i)} aria-label={`배너 ${i + 1}`} />
+        ))}
+      </div>
+    </div>
   )
 }
