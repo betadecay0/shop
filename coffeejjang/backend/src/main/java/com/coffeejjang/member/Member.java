@@ -44,6 +44,11 @@ public class Member {
         this.role = role;
     }
 
+    /** 이미 암호화(BCrypt)된 비밀번호로 바꾼다 */
+    public void changePassword(String encodedPassword) {
+        this.password = encodedPassword;
+    }
+
     public Long getId() { return id; }
     public String getLoginId() { return loginId; }
     public String getPassword() { return password; }
