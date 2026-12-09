@@ -23,6 +23,17 @@ public final class TextHtml {
                 .collect(Collectors.joining());
     }
 
+    /** 줄마다 <li> 로 감싼 목록 (머신 특징처럼 항목 나열용). 특수문자는 이스케이프 */
+    public static String toListHtml(String text) {
+        if (text == null || text.isBlank()) return null;
+        String items = Arrays.stream(text.split("\\R"))
+                .map(String::strip)
+                .filter(l -> !l.isEmpty())
+                .map(l -> "<li>" + HtmlUtils.htmlEscape(l) + "</li>")
+                .collect(Collectors.joining());
+        return items.isEmpty() ? null : "<ul>" + items + "</ul>";
+    }
+
     /** 수정 화면용: 저장된 HTML 을 다시 줄 단위 텍스트로 */
     public static String toText(String html) {
         if (html == null) return "";

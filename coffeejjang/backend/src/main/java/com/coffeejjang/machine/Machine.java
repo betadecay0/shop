@@ -50,10 +50,24 @@ public class Machine {
     }
 
     /** 관리자 수정 */
-    public void update(String name, String summary, int sortOrder) {
+    public void update(String name, String summary, String detailHtml, int sortOrder) {
         this.name = name;
         this.summary = summary;
+        this.detailHtml = detailHtml;
         this.sortOrder = sortOrder;
+    }
+
+    /** 상세보기 사진 추가 (뒤에 붙인다) */
+    public void addDetailImages(List<String> urls) {
+        detailImages.addAll(urls);
+    }
+
+    /** 상세보기 사진 삭제. 지운 경로를 돌려준다 (파일 정리용) */
+    public String removeDetailImage(int index) {
+        if (index < 0 || index >= detailImages.size()) {
+            throw new IllegalArgumentException("없는 사진입니다");
+        }
+        return detailImages.remove(index);
     }
 
     /** 숨김/노출 (설계 결정 ⑮: 삭제 대신 숨김. 단종 머신도 숨김) */
