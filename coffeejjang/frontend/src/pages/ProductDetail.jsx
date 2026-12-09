@@ -40,11 +40,15 @@ export default function ProductDetail() {
           <div className="on">상세정보</div>
           <Link to={`/inquiries/new?productId=${product.id}`}>상품문의</Link>
         </div>
+        {/* 제품상세보기 이미지 (기존 사이트와 같은 순서: 이미지 → 설명 문구) */}
+        {product.detailImages?.map(src => (
+          <img key={src} src={src} alt="" loading="lazy" style={{ display: 'block', width: '100%', height: 'auto' }} />
+        ))}
         <div className="detail" style={{ padding: 14 }}>
           {product.detailHtml
             // 상세설명 HTML (초기 데이터는 서버에서 이스케이프, 이후 관리자만 입력 가능)
             ? <div dangerouslySetInnerHTML={{ __html: product.detailHtml }} />
-            : <div className="img" style={{ height: 200 }}><span>상세 이미지 영역</span></div>}
+            : !product.detailImages?.length && <div className="img" style={{ height: 200 }}><span>상세 이미지 영역</span></div>}
         </div>
       </main>
 

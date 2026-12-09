@@ -11,7 +11,11 @@
    ],
    "imageUrl": "/images/products/p01.jpg",
    "best": true,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTE2NiZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTgmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMDgmXyZzZWFyY2hfaXRlbT0=||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTE2NiZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTgmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMDgmXyZzZWFyY2hfaXRlbT0=||",
+   "detailImages": [
+    "/images/products/detail/p01-1.jpg",
+    "/images/products/detail/p01-2.jpg"
+   ]
   },
   {
    "category": "coffee-bean",
@@ -25,7 +29,11 @@
    ],
    "imageUrl": "/images/products/p02.jpg",
    "best": true,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTExOSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTgmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMDgmXyZzZWFyY2hfaXRlbT0=||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTExOSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTgmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMDgmXyZzZWFyY2hfaXRlbT0=||",
+   "detailImages": [
+    "/images/products/detail/p02-1.jpg",
+    "/images/products/detail/p02-2.jpg"
+   ]
   },
   {
    "category": "coffee-bean",
@@ -38,7 +46,11 @@
    ],
    "imageUrl": "/images/products/p03.jpg",
    "best": true,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTExNyZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTgmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMDgmXyZzZWFyY2hfaXRlbT0=||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTExNyZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTgmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD0xMDgmXyZzZWFyY2hfaXRlbT0=||",
+   "detailImages": [
+    "/images/products/detail/p03-1.jpg",
+    "/images/products/detail/p03-2.jpg"
+   ]
   },
   {
    "category": "coffee-bean",
@@ -51,7 +63,11 @@
    ],
    "imageUrl": "/images/products/p04.jpg",
    "best": true,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTc2Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTc2Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||",
+   "detailImages": [
+    "/images/products/detail/p04-1.jpg",
+    "/images/products/detail/p04-2.jpg"
+   ]
   },
   {
    "category": "coffee-bean",
@@ -65,7 +81,10 @@
    ],
    "imageUrl": "/images/products/p05.jpg",
    "best": true,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTM2Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTM2Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||",
+   "detailImages": [
+    "/images/products/detail/p05-1.jpg"
+   ]
   },
   {
    "category": "coffee-bean",
@@ -79,7 +98,10 @@
    ],
    "imageUrl": "/images/products/p06.jpg",
    "best": true,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTM1Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTM1Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||",
+   "detailImages": [
+    "/images/products/detail/p06-1.jpg"
+   ]
   },
   {
    "category": "coffee-bean",
@@ -93,7 +115,10 @@
    ],
    "imageUrl": "/images/products/p07.jpg",
    "best": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTI4Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTI4Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||",
+   "detailImages": [
+    "/images/products/detail/p07-1.jpg"
+   ]
   },
   {
    "category": "coffee-bean",
@@ -107,7 +132,10 @@
    ],
    "imageUrl": "/images/products/p08.jpg",
    "best": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTI3Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=108&goods_data=aWR4PTI3Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89OCZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwOCZfJnNlYXJjaF9pdGVtPQ==||",
+   "detailImages": [
+    "/images/products/detail/p08-1.jpg"
+   ]
   },
   {
    "category": "extractor",
@@ -120,7 +148,10 @@
    ],
    "imageUrl": "/images/products/p09.jpg",
    "best": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=94&goods_data=aWR4PTE3MCZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTMmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD05NCZfJnNlYXJjaF9pdGVtPQ==||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=94&goods_data=aWR4PTE3MCZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTMmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD05NCZfJnNlYXJjaF9pdGVtPQ==||",
+   "detailImages": [
+    "/images/products/detail/p09-1.jpg"
+   ]
   },
   {
    "category": "extractor",
@@ -134,7 +165,10 @@
    ],
    "imageUrl": "/images/products/p10.jpg",
    "best": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=94&goods_data=aWR4PTE2OSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTMmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD05NCZfJnNlYXJjaF9pdGVtPQ==||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=94&goods_data=aWR4PTE2OSZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTMmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD05NCZfJnNlYXJjaF9pdGVtPQ==||",
+   "detailImages": [
+    "/images/products/detail/p10-1.jpg"
+   ]
   },
   {
    "category": "extractor",
@@ -147,7 +181,11 @@
    ],
    "imageUrl": "/images/products/p11.jpg",
    "best": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=94&goods_data=aWR4PTE2OCZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTMmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD05NCZfJnNlYXJjaF9pdGVtPQ==||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=94&goods_data=aWR4PTE2OCZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTMmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD05NCZfJnNlYXJjaF9pdGVtPQ==||",
+   "detailImages": [
+    "/images/products/detail/p11-1.jpg",
+    "/images/products/detail/p11-2.jpg"
+   ]
   },
   {
    "category": "coffee-box",
@@ -161,7 +199,10 @@
    ],
    "imageUrl": "/images/products/p12.jpg",
    "best": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ4Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ4Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||",
+   "detailImages": [
+    "/images/products/detail/p12-1.jpg"
+   ]
   },
   {
    "category": "coffee-box",
@@ -175,7 +216,10 @@
    ],
    "imageUrl": "/images/products/p13.jpg",
    "best": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ3Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ3Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||",
+   "detailImages": [
+    "/images/products/detail/p13-1.jpg"
+   ]
   },
   {
    "category": "coffee-box",
@@ -189,7 +233,10 @@
    ],
    "imageUrl": "/images/products/p14.jpg",
    "best": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ2Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ2Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||",
+   "detailImages": [
+    "/images/products/detail/p14-1.jpg"
+   ]
   },
   {
    "category": "coffee-box",
@@ -203,7 +250,10 @@
    ],
    "imageUrl": "/images/products/p15.jpg",
    "best": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ1Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ1Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||",
+   "detailImages": [
+    "/images/products/detail/p15-1.jpg"
+   ]
   },
   {
    "category": "coffee-box",
@@ -217,7 +267,10 @@
    ],
    "imageUrl": "/images/products/p16.jpg",
    "best": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ0Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQ0Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||",
+   "detailImages": [
+    "/images/products/detail/p16-1.jpg"
+   ]
   },
   {
    "category": "coffee-box",
@@ -231,7 +284,10 @@
    ],
    "imageUrl": "/images/products/p17.jpg",
    "best": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQxJl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=92&goods_data=aWR4PTQxJl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89NiZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTkyJl8mc2VhcmNoX2l0ZW09||",
+   "detailImages": [
+    "/images/products/detail/p17-1.jpg"
+   ]
   },
   {
    "category": "tea-bulk",
@@ -245,7 +301,11 @@
    ],
    "imageUrl": "/images/products/p18.jpg",
    "best": true,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=103&goods_data=aWR4PTYyJl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89MyZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwMyZfJnNlYXJjaF9pdGVtPQ==||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=103&goods_data=aWR4PTYyJl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89MyZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwMyZfJnNlYXJjaF9pdGVtPQ==||",
+   "detailImages": [
+    "/images/products/detail/p18-1.jpg",
+    "/images/products/detail/p18-2.jpg"
+   ]
   },
   {
    "category": "tea-bulk",
@@ -259,7 +319,11 @@
    ],
    "imageUrl": "/images/products/p19.jpg",
    "best": true,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=103&goods_data=aWR4PTYwJl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89MyZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwMyZfJnNlYXJjaF9pdGVtPQ==||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=103&goods_data=aWR4PTYwJl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89MyZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwMyZfJnNlYXJjaF9pdGVtPQ==||",
+   "detailImages": [
+    "/images/products/detail/p19-1.jpg",
+    "/images/products/detail/p19-2.jpg"
+   ]
   },
   {
    "category": "tea-bulk",
@@ -272,7 +336,10 @@
    ],
    "imageUrl": "/images/products/p20.jpg",
    "best": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=103&goods_data=aWR4PTU3Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89MyZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwMyZfJnNlYXJjaF9pdGVtPQ==||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=103&goods_data=aWR4PTU3Jl8mc3RhcnRQYWdlPTAmXyZsaXN0Tm89MyZfJnRhYmxlPXJlZF9nb29kcyZfJnBhZ2VfaWR4PTEwMyZfJnNlYXJjaF9pdGVtPQ==||",
+   "detailImages": [
+    "/images/products/detail/p20-1.jpg"
+   ]
   },
   {
    "category": "etc",
@@ -286,7 +353,10 @@
    ],
    "imageUrl": "/images/products/p21.jpg",
    "best": false,
-   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=68&goods_data=aWR4PTE3MiZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTEmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD02OCZfJnNlYXJjaF9pdGVtPQ==||"
+   "legacyUrl": "http://coffeejjang.co.kr/2020home/product_list.php?boardT=v&page_idx=68&goods_data=aWR4PTE3MiZfJnN0YXJ0UGFnZT0wJl8mbGlzdE5vPTEmXyZ0YWJsZT1yZWRfZ29vZHMmXyZwYWdlX2lkeD02OCZfJnNlYXJjaF9pdGVtPQ==||",
+   "detailImages": [
+    "/images/products/detail/p21-1.jpg"
+   ]
   }
  ],
  "machines": [

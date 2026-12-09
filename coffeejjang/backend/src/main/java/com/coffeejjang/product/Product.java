@@ -54,6 +54,13 @@ public class Product {
     @OrderBy("sortOrder ASC")
     private List<ProductImage> images = new ArrayList<>();
 
+    /** 상세정보 탭의 '제품상세보기' 이미지 경로 (기존 사이트 상세 이미지). 순서대로 보여준다. */
+    @ElementCollection
+    @CollectionTable(name = "product_detail_image", joinColumns = @JoinColumn(name = "product_id"))
+    @OrderColumn(name = "sort_order")
+    @Column(name = "url", nullable = false, length = 255)
+    private List<String> detailImages = new ArrayList<>();
+
     private LocalDateTime createdAt = LocalDateTime.now();
 
     private LocalDateTime updatedAt = LocalDateTime.now();
@@ -127,6 +134,11 @@ public class Product {
     }
 
     /** 대표 이미지 (첫 번째). 없으면 null */
+    public void replaceDetailImages(List<String> urls) {
+        detailImages.clear();
+        detailImages.addAll(urls);
+    }
+
     public String getMainImageUrl() {
         return images.isEmpty() ? null : images.get(0).getUrl();
     }
@@ -144,6 +156,7 @@ public class Product {
     public int getSortOrder() { return sortOrder; }
     public String getLegacyUrl() { return legacyUrl; }
     public List<ProductImage> getImages() { return images; }
+    public List<String> getDetailImages() { return detailImages; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
 }
