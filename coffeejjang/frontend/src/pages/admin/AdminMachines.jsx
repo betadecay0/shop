@@ -120,7 +120,7 @@ function DetailImages({ machine, onChanged }) {
     <div className="f"><b>상세보기 사진 ({images.length}장, 바로 반영)</b>
       <div className="img-grid">
         {images.map((src, i) => (
-          <div className="img-cell" key={src + i}>
+          <div className="img-cell top" key={src + i} title={`${i + 1}번째`}>
             <img src={src} alt="" />
             <button type="button" disabled={busy}
                     onClick={() => confirm(`${i + 1}번째 사진을 지울까요?`) && run(() => adminApi.removeMachineDetailImage(machine.id, i))}>✕</button>
