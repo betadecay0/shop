@@ -105,6 +105,8 @@ export const adminApi = {
   updateMachine: (id, data) => put(`/api/admin/machines/${id}`, data),
   setMachineVisible: (id, visible) => patch(`/api/admin/machines/${id}/visible`, { visible }),
   replaceMachineImage: (id, image) => postMultipart(`/api/admin/machines/${id}/image`, undefined, [image], 'image'),
+  addMachineDetailImages: (id, images) => postMultipart(`/api/admin/machines/${id}/detail-images`, undefined, images, 'images'),
+  removeMachineDetailImage: (id, index) => del(`/api/admin/machines/${id}/detail-images/${index}`),
 }
 
 // 14000 -> "14,000원"
