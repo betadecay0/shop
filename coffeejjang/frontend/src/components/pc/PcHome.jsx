@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { won } from '../../api.js'
+import { api, won } from '../../api.js'
+import useFetch from '../../useFetch.js'
 
 // PC 홈: 기존 사이트(coffeejjang.co.kr/2020home) 메인 화면을 그대로 옮김.
 // 풀폭 슬라이드(1920×660) → 퀵메뉴 4개(원래 아이콘) → Best PRODUCTS 4열 → PHOTO GALLERY → 상담 전화 띠
@@ -14,13 +15,9 @@ const QUICK = [
   { to: '/inquiries/new', title: '임대및 구매문의', sub: '장비임대 및 대량구매등 문의하기', icon: '/images/pc/main_icon04.png' },
 ]
 
-// 설치사례 최근 8건 (기존 사이트 홈 갤러리). 설치사례 게시판을 만들면 API 로 바꾼다.
-const GALLERY = [
-  '어수정부대찌개 대전가오점..', '갈비씨 대전탄방점 설치사..', '영자제주몽흙돼지 대전봉명..', '워시테리아 대전관저점 설..',
-  '대관령한우명가 계룡시 설..', '송담추어탕 천안 설치사례', 'DH종합주방할인마트 천안 ..', '비엠케이컨벤션웨딩홀 대전..',
-].map((title, i) => ({ title, image: `/images/pc/gallery/g${i + 1}.jpg` }))
-
 export default function PcHome({ data }) {
+  // PHOTO GALLERY: 설치사례 최근 8건
+  const { data: cases } = useFetch(() => api.cases(0))
   // 기존 사이트처럼 머신(가격 0원 표시) 먼저, 그다음 상품
   const items = [
     ...(data?.machines ?? []).map((m) => ({
@@ -57,13 +54,13 @@ export default function PcHome({ data }) {
         ))}
       </div>
 
-      <h2 className="pc-sec-title">PHOTO GALLERY<small>+</small></h2>
+      <h2 className="pc-sec-title">PHOTO GALLERY<Link to="/cases" aria-label="설치사례 더보기"><small>+</small></Link></h2>
       <div className="pc-gallery">
         <div className="pc-inner">
-          {GALLERY.map((g) => (
-            <Link key={g.image} to="/ready/cases">
-              <img src={g.image} alt="" loading="lazy" />
-              <span>{g.title}</span>
+          {cases?.content.slice(0, 8).map((c) => (
+            <Link key={c.id} to={`/cases/${c.id}`}>
+              {c.thumbnail && <img src={c.thumbnail} alt="" loading="lazy" />}
+              <span>{c.title.length > 14 ? `${c.title.slice(0, 14)}..` : c.title}</span>
             </Link>
           ))}
         </div>

@@ -3,7 +3,7 @@
 export const PC_MENU = [
   { label: '회사소개', to: '/ready/company', children: [
     { label: '대표자인사말', to: '/ready/company' },
-    { label: '오시는 길', to: '/ready/location' },
+    { label: '오시는 길', to: '/company/location' },
   ] },
   { label: '임대/판매', to: '/rental', children: [
     { label: '에소프레소머신 무상임대', to: '/rental' },
@@ -22,13 +22,20 @@ export const PC_MENU = [
     ] },
     { label: '기타상품', to: '/products?category=etc' },
   ] },
-  { label: '커피이야기', to: '/ready/story', children: [
-    { label: '산지별 커피이야기', to: '/ready/story' },
+  { label: '커피이야기', to: '/story', children: [
+    { label: '산지별 커피이야기', to: '/story', children: [
+      { label: '남아메리카', to: '/story/america' },
+      { label: '아프리카', to: '/story/africa' },
+      { label: '아시아', to: '/story/asia' },
+    ] },
     { label: '원두커피 마시면 좋은점', to: '/ready/story-benefit' },
   ] },
-  { label: '설치사례', to: '/ready/cases', children: [
-    { label: '커피머신,추출기 설치사례', to: '/ready/cases' },
-    { label: '커피머신,추출기 설치사진', to: '/ready/cases-photo' },
+  { label: '설치사례', to: '/cases', children: [
+    { label: '커피머신,추출기 설치사례', to: '/cases' },
+    { label: '커피머신,추출기 설치사진', to: '/cases/photos', children: [
+      { label: '원두커피머신 설치사진', to: '/cases/photos' },
+      { label: '추출기커피언 설치사진', to: '/cases/photos/extractor' },
+    ] },
   ] },
   { label: '고객게시판', to: '/inquiries', children: [
     { label: '1:1 문의게시판', to: '/inquiries' },
@@ -39,6 +46,5 @@ export const PC_MENU = [
 
 /** 준비 중 화면 제목 */
 export const READY_TITLES = {
-  company: '회사소개', location: '오시는 길', story: '산지별 커피이야기', 'story-benefit': '원두커피 마시면 좋은점',
-  cases: '설치사례', 'cases-photo': '설치사진', reviews: '전체상품평', login: '로그인', join: '회원가입',
+  company: '대표자인사말', 'story-benefit': '원두커피 마시면 좋은점', reviews: '전체상품평', login: '로그인', join: '회원가입',
 }

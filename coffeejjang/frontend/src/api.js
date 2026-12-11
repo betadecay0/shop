@@ -62,6 +62,9 @@ export const api = {
     request(category ? `/api/products?category=${encodeURIComponent(category)}` : '/api/products'),
   product: (id) => request(`/api/products/${id}`),
   machines: () => request('/api/machines'),
+  // 설치사례 게시판 (기존 사이트에서 옮겨온 글, 20건씩)
+  cases: (page = 0) => request(`/api/cases?page=${page}`),
+  caseDetail: (id) => request(`/api/cases/${id}`),
   createOrder: (data) => post('/api/orders', data),
   lookupOrder: (orderNo, password) => post('/api/orders/lookup', { orderNo, password }),
   // 1:1 문의 게시판 (전부 비밀글)

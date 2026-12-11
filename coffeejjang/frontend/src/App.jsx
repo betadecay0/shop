@@ -20,6 +20,9 @@ import AdminProducts from './pages/admin/AdminProducts.jsx'
 import AdminProductForm from './pages/admin/AdminProductForm.jsx'
 import AdminMachines from './pages/admin/AdminMachines.jsx'
 import Ready from './pages/Ready.jsx'
+import InfoPage, { Location } from './pages/InfoPage.jsx'
+import CaseList from './pages/CaseList.jsx'
+import CaseDetail from './pages/CaseDetail.jsx'
 import PcHeader from './components/pc/PcHeader.jsx'
 import PcFooter from './components/pc/PcFooter.jsx'
 import { PcSection } from './components/pc/PcSide.jsx'
@@ -48,7 +51,17 @@ export default function App() {
         <Route path="/inquiries" element={<InquiryList />} />
         <Route path="/inquiries/new" element={<InquiryWrite />} />
         <Route path="/inquiries/:id" element={<InquiryDetail />} />
-        {/* 기존 사이트 메뉴 중 아직 안 만든 화면 */}
+        {/* 기존 사이트 회사소개·커피이야기·설치사례 */}
+        <Route path="/company/location" element={<Location />} />
+        <Route path="/story" element={<InfoPage key="story" page="story" />} />
+        <Route path="/story/america" element={<InfoPage key="a" page="story/america" />} />
+        <Route path="/story/africa" element={<InfoPage key="f" page="story/africa" />} />
+        <Route path="/story/asia" element={<InfoPage key="s" page="story/asia" />} />
+        <Route path="/cases" element={<CaseList />} />
+        <Route path="/cases/photos" element={<InfoPage key="p" page="cases/photos" />} />
+        <Route path="/cases/photos/extractor" element={<InfoPage key="e" page="cases/photos/extractor" />} />
+        <Route path="/cases/:id" element={<CaseDetail />} />
+        {/* 기존 사이트 메뉴 중 아직 안 만든 화면 (내용 받으면 교체) */}
         <Route path="/ready/:key" element={<Ready />} />
 
         {/* 관리자 (로그인 필요: AdminLayout 이 확인) */}

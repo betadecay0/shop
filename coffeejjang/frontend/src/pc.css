@@ -164,3 +164,17 @@
   .pc-sec-body .fixed-bottom .btn { width: 180px; }
   .pc-sec-body .guide-img { display: block; width: 100%; height: auto; }
 }
+
+/* ── 설치사례·오시는 길 (PC) ── */
+@media (min-width: 1024px) {
+  .pc-sec-title a { color: inherit; }
+  .pc-sec-body .case-grid { grid-template-columns: repeat(4, 1fr); gap: 28px 20px; padding: 10px 20px; }
+  .pc-sec-body .case-grid a { align-items: center; text-align: center; }
+  .pc-sec-body .case-grid .img { width: 150px; height: 200px; aspect-ratio: auto; border: 7px solid #eee; }
+  .pc-sec-body .case-grid .t { font-size: 12px; color: #333; }
+  .pc-sec-body .case-view .head h2 { font-size: 14px; }
+  .pc-sec-body .case-view .body img { max-width: 700px; }
+  .pc-sec-body .case-view .foot { text-align: right; }
+  .pc-sec-body .case-view .foot .btn { display: inline-block; width: 90px; }
+  .pc-sec-body .location iframe { height: 450px; }
+}

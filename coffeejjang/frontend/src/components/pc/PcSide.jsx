@@ -68,7 +68,8 @@ export function findSection(pathname, search) {
     const bonus = score(menu.to, pathname, here) >= 0 ? 0.5 : 0
     for (const item of menu.children.flatMap((c) => [c, ...(c.children ?? [])])) {
       const s = score(item.to, pathname, here)
-      if (s >= 0 && (!best || s + bonus > best.s)) best = { s: s + bonus, menu, item }
+      // 같은 점수면 뒤(더 안쪽) 항목: 상위 메뉴와 첫 하위 메뉴가 같은 주소일 때 하위가 표시되게
+      if (s >= 0 && (!best || s + bonus >= best.s)) best = { s: s + bonus, menu, item }
     }
   }
   if (!best) return null

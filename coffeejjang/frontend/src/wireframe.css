@@ -219,3 +219,19 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; backgrou
 .img-cell.add { border-style: dashed; color: #666; cursor: pointer; font: inherit; font-size: 12px; }
 
 /* 홈 퀵메뉴 아이콘 (기존 사이트 아이콘) */
+
+/* 설치사례 게시판 (모바일 2열) */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; padding: 14px; }
+.case-grid a { display: flex; flex-direction: column; gap: 4px; }
+.case-grid .img { aspect-ratio: 3 / 4; background: #f4f4f4; overflow: hidden; }
+.case-grid .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.case-grid .t { font-size: 12.5px; line-height: 1.35; }
+.case-grid .d { font-size: 11px; color: #999; }
+.case-view .head { padding: 16px 14px 12px; border-bottom: 1px solid #ddd; }
+.case-view .head h2 { font-size: 16px; margin-bottom: 4px; }
+.case-view .head span { font-size: 12px; color: #888; }
+.case-view .body { padding: 14px; }
+.case-view .body img { display: block; max-width: 100%; height: auto; margin: 0 auto 10px; }
+.case-view .foot { padding: 0 14px 20px; }
+.location iframe { display: block; width: 100%; height: 320px; border: 0; }
+.location .kv { margin: 14px; }
