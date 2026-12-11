@@ -1,0 +1,92 @@
+/* PC 화면 (폭 1024px 이상) — 기존 사이트 coffeejjang.co.kr/2020home 모양 그대로.
+   모바일 화면(wireframe.css)은 건드리지 않고, 넓을 때만 덮어쓴다. 기준 폭은 useIsPc.js 와 같아야 함. */
+
+.pc-only { display: none; }
+
+@media (min-width: 1024px) {
+  .pc-only { display: block; }
+  .mobile-only { display: none !important; }
+
+  body { background: #fff; font-family: "Nanum Gothic", "Malgun Gothic", arial, verdana, sans-serif; }
+  /* 모바일 480px 기둥 해제 */
+  .app { max-width: none; border: 0; padding-bottom: 0; }
+  /* 모바일 전용 헤더·하단 탭바는 PC 헤더로 대신 */
+  .app > .hd, .app .tabbar { display: none; }
+  /* 아직 PC 디자인이 없는 화면은 가운데 1200px 안에 */
+  .app main { max-width: 1200px; margin: 0 auto; }
+  .fixed-bottom { max-width: 1200px; }
+
+  .pc-inner { width: 1200px; margin: 0 auto; position: relative; }
+
+  /* ── 헤더 ── */
+  .pc-header { background: #fff; position: relative; z-index: 50; border-bottom: 1px solid #e6e6e6; }
+  .pc-topbar { height: 10px; background: #6f2401; }
+  .pc-head { height: 145px; }
+  .pc-logo { position: absolute; left: 0; top: 50px; }
+  .pc-logo img { display: block; width: 223px; height: 57px; }
+  .pc-util { position: absolute; right: 0; top: 20px; display: flex; list-style: none; }
+  .pc-util li + li::before { content: "|"; color: #ccc; margin: 0 7px; font-size: 10px; }
+  .pc-util a { font-size: 11px; color: #818181; }
+  .pc-util a:hover { color: #6f2401; }
+
+  .pc-menu { position: absolute; right: 150px; top: 72px; }
+  .pc-menu > ul { display: flex; list-style: none; }
+  .pc-menu li { position: relative; list-style: none; }
+  .pc-menu > ul > li > a { display: block; padding: 15px 22px; font-size: 15px; font-weight: 700; color: #666; transition: all .3s ease-out; }
+  .pc-menu > ul > li:hover > a { background: #6f2401; color: #fff; }
+  .pc-menu ul ul { display: none; position: absolute; top: 100%; left: 0; min-width: 170px; background: #eee; z-index: 999; }
+  .pc-menu ul ul ul { top: 0; left: 100%; }
+  .pc-menu li:hover > ul { display: block; }
+  .pc-menu ul ul a { display: block; padding: 10px 15px; font-size: 12px; color: #525252; background: #eee; white-space: nowrap; }
+  .pc-menu ul ul a:hover { background: #6f2401; color: #fff; font-weight: 700; }
+
+  .pc-cart { position: absolute; right: 0; top: 72px; display: flex; }
+  .pc-cart a { display: block; height: 46px; line-height: 46px; padding: 0 12px; font-size: 16px; color: #fff; }
+  .pc-cart .cart { background: #b30000; }
+  .pc-cart .order { background: #282020; }
+
+  /* ── 홈 ── */
+  .pc-slider { position: relative; height: 660px; overflow: hidden; background: #000; }
+  .pc-slider img { position: absolute; top: 0; left: 50%; width: 1920px; height: 660px; margin-left: -960px; opacity: 0; transition: opacity 1s; }
+  .pc-slider img.on { opacity: 1; }
+
+  .pc-quick { display: grid; grid-template-columns: repeat(4, 1fr); padding: 48px 0 30px; text-align: center; }
+  .pc-quick a { display: flex; flex-direction: column; align-items: center; }
+  .pc-quick b { font-size: 20px; color: #333; }
+  .pc-quick span { font-size: 14.7px; color: #777; margin: 2px 0 14px; }
+  .pc-quick img { width: 145px; height: 143px; transition: transform .3s; }
+  .pc-quick a:hover img { transform: scale(1.05); }
+
+  .pc-sec-title { text-align: center; font-family: "Nanum Myeongjo", "Times New Roman", serif; font-size: 33px; font-weight: 700; color: #333; margin: 30px 0 40px; letter-spacing: -0.5px; }
+  .pc-sec-title small { font-size: 14px; margin-left: 4px; font-family: inherit; color: #777; }
+
+  .pc-best { display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 40px; padding-bottom: 50px; }
+  .pc-best a { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .pc-best .img { width: 259px; height: 259px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+  .pc-best .img img { max-width: 100%; max-height: 100%; }
+  .pc-best .n { font-size: 13.3px; color: #646464; line-height: 1.4; }
+  .pc-best .p { font-size: 13.3px; font-weight: 700; color: #ff4200; font-family: Helvetica, "Nanum Gothic", sans-serif; margin-top: 2px; }
+  .pc-best a:hover .n { text-decoration: underline; }
+
+  .pc-gallery { background: url(/images/pc/mainback01.jpg) center top / cover no-repeat; padding: 90px 0 80px; }
+  .pc-gallery .pc-inner { background: rgba(255,255,255,.9); border-radius: 10px; padding: 30px 10px; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 40px; }
+  .pc-gallery a { display: flex; flex-direction: column; align-items: center; }
+  .pc-gallery img { width: 144px; height: 174px; object-fit: cover; box-shadow: 0 0 12px rgba(0,0,0,.15); }
+  .pc-gallery span { font-size: 12px; color: #333; margin-top: 12px; }
+
+  .pc-contact { height: 621px; background: url(/images/pc/mainback02.jpg) center top / cover no-repeat; display: flex; flex-direction: column; align-items: center; padding-top: 150px; padding-left: 400px; color: #333; text-align: center; }
+  .pc-contact p { font-family: "Nanum Myeongjo", serif; font-size: 33px; font-weight: 700; line-height: 1.35; text-align: right; margin-bottom: 40px; }
+  .pc-contact small { font-size: 14.7px; }
+  .pc-contact b { font-size: 26.7px; letter-spacing: 1px; }
+  .pc-contact a { margin-top: 36px; background: #7a8a4a; color: #fff; font-size: 18.7px; padding: 9px 30px; }
+
+  /* ── 푸터 ── */
+  .pc-foot-bar { background: #752601; height: 40px; }
+  .pc-foot-bar .pc-inner { display: flex; align-items: center; height: 40px; gap: 18px; font-size: 11px; color: #fff; }
+  .pc-foot-bar .family { background: #999; color: #fff; padding: 1px 8px; margin-right: 50px; }
+  .pc-foot-bar .em { color: #ffde00; font-weight: 700; }
+  .pc-foot-bar .top { margin-left: auto; background: none; border: 1px solid #fff; color: #fff; font-size: 10px; padding: 1px 8px; cursor: pointer; }
+  .pc-foot-info { background: #571d02; color: #fff; text-align: center; padding: 30px 0 34px; font-size: 13.3px; line-height: 2; }
+  .pc-foot-info img { width: 149px; margin-bottom: 18px; }
+  .pc-foot-info .copy { margin-top: 4px; }
+}

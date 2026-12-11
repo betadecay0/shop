@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import ProductList from './pages/ProductList.jsx'
 import ProductDetail from './pages/ProductDetail.jsx'
@@ -18,11 +18,17 @@ import AdminHome from './pages/admin/AdminHome.jsx'
 import AdminProducts from './pages/admin/AdminProducts.jsx'
 import AdminProductForm from './pages/admin/AdminProductForm.jsx'
 import AdminMachines from './pages/admin/AdminMachines.jsx'
+import Ready from './pages/Ready.jsx'
+import PcHeader from './components/pc/PcHeader.jsx'
+import PcFooter from './components/pc/PcFooter.jsx'
 
 // URL ↔ 화면 연결
 export default function App() {
+  // PC 헤더·푸터(기존 사이트 모양)는 폭 1024px 이상에서만 보임 (pc.css). 관리자 화면에는 안 붙임.
+  const isAdmin = useLocation().pathname.startsWith('/admin')
   return (
     <div className="app">
+      {!isAdmin && <PcHeader />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<ProductList />} />
@@ -36,6 +42,8 @@ export default function App() {
         <Route path="/inquiries" element={<InquiryList />} />
         <Route path="/inquiries/new" element={<InquiryWrite />} />
         <Route path="/inquiries/:id" element={<InquiryDetail />} />
+        {/* 기존 사이트 메뉴 중 아직 안 만든 화면 */}
+        <Route path="/ready/:key" element={<Ready />} />
 
         {/* 관리자 (로그인 필요: AdminLayout 이 확인) */}
         <Route path="/admin/login" element={<AdminLogin />} />
@@ -50,6 +58,7 @@ export default function App() {
         </Route>
         <Route path="*" element={<p style={{ padding: 20 }}>페이지를 찾을 수 없습니다.</p>} />
       </Routes>
+      {!isAdmin && <PcFooter />}
     </div>
   )
 }
