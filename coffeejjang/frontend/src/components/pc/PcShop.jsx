@@ -1,57 +1,24 @@
 import { Link } from 'react-router-dom'
 import { won } from '../../api.js'
+import { PcSideLayout } from './PcSide.jsx'
 
 // PC 쇼핑몰 화면: 기존 사이트(product_list.php) 모양 그대로.
-// 왼쪽 액자 모양 카테고리 메뉴(220px) + 오른쪽 내용(950px)
+// 왼쪽 액자 모양 카테고리 메뉴(PcSide) + 오른쪽 내용
 
 const SKIN = '/images/pc/skin'
 
-/** 쇼핑몰 공통 틀: 왼쪽 메뉴 + 오른쪽 내용 */
+/** 쇼핑몰 공통 틀: 왼쪽 카테고리 메뉴 + 오른쪽 내용 */
 export function PcShopLayout({ categories, current, title, children }) {
-  return (
-    <div className="pc-inner pc-shop">
-      <PcShopSide categories={categories} current={current} />
-      <div className="pc-shop-body">
-        <h2 className="pc-shop-title">ㆍ{title}</h2>
-        {children}
-      </div>
-    </div>
-  )
-}
-
-function PcShopSide({ categories, current }) {
   const isOn = (c) => c.code === current || c.children.some((k) => k.code === current)
-  return (
-    <aside className="pc-side">
-      <img src={`${SKIN}/left_menu_table1.gif`} alt="" className="edge" />
-      <div className="frame">
-        <img src={`${SKIN}/left_menu_table_img1.gif`} alt="" />
-        <div className="box">
-          <Link to="/products" className="ttl">쇼핑몰</Link>
-          <ul>
-            {/* 기존 사이트 첫 메뉴. 머신은 무상임대라 임대 안내로 연결 */}
-            <li><Link to="/rental">ㆍ원두커피머신</Link></li>
-            {categories?.map((c) => (
-              <li key={c.code} className={isOn(c) ? 'on' : ''}>
-                <Link to={`/products?category=${c.code}`}>ㆍ{c.name}</Link>
-                {isOn(c) && c.children.length > 0 && (
-                  <ul className="sub">
-                    {c.children.map((k) => (
-                      <li key={k.code} className={k.code === current ? 'on' : ''}>
-                        <Link to={`/products?category=${k.code}`}>{k.name}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <img src={`${SKIN}/left_menu_table_img2.gif`} alt="" />
-      </div>
-      <img src={`${SKIN}/left_menu_table5.gif`} alt="" className="edge" />
-    </aside>
-  )
+  const items = [
+    // 기존 사이트 첫 메뉴. 머신은 무상임대라 임대 안내로 연결
+    { label: '원두커피머신', to: '/rental' },
+    ...(categories ?? []).map((c) => ({
+      label: c.name, to: `/products?category=${c.code}`, on: isOn(c),
+      children: c.children.map((k) => ({ label: k.name, to: `/products?category=${k.code}`, on: k.code === current })),
+    })),
+  ]
+  return <PcSideLayout side={{ title: '쇼핑몰', titleTo: '/products', items }} title={title}>{children}</PcSideLayout>
 }
 
 /** 상품 목록 (4열, 200×200 사진 칸) */

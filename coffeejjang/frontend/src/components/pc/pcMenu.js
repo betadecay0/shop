@@ -31,6 +31,7 @@ export const PC_MENU = [
     { label: '커피머신,추출기 설치사진', to: '/ready/cases-photo' },
   ] },
   { label: '고객게시판', to: '/inquiries', children: [
+    { label: '1:1 문의게시판', to: '/inquiries' },
     { label: '전체상품평', to: '/ready/reviews' },
     { label: 'AS 문의', to: '/inquiries/new' },
   ] },
