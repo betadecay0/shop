@@ -90,3 +90,67 @@
   .pc-foot-info img { width: 149px; margin-bottom: 18px; }
   .pc-foot-info .copy { margin-top: 4px; }
 }
+
+/* ── 쇼핑몰 (기존 product_list.php) ── */
+@media (min-width: 1024px) {
+  .pc-shop { display: flex; gap: 10px; padding: 25px 0 60px; align-items: flex-start; }
+  .pc-shop-body { flex: 1; min-width: 0; }
+  .pc-shop-title { font-size: 17.3px; font-weight: 700; color: #848484; padding: 8px 0 12px;
+    background: url(/images/pc/skin/5line_dot.gif) left bottom repeat-x; margin-bottom: 20px; }
+
+  .pc-side { width: 220px; flex: none; }
+  .pc-side .edge { display: block; }
+  .pc-side .frame { padding: 0 10px;
+    background: url(/images/pc/skin/left_menu_table2.gif) left top no-repeat, url(/images/pc/skin/left_menu_table3.gif) right top no-repeat,
+                url(/images/pc/skin/left_menu_table4.gif) left top repeat-y, url(/images/pc/skin/left_menu_table4.gif) right top repeat-y; }
+  .pc-side .frame > img { display: block; }
+  .pc-side .box { background: #fff; padding: 0 10px 10px; }
+  .pc-side .ttl { display: block; text-align: center; font-size: 20px; color: #752601; padding: 0 0 26px; }
+  .pc-side ul { list-style: none; }
+  .pc-side > .frame li > a { display: block; font-size: 13.3px; color: #6b6b6b; padding: 9px 0; background: url(/images/pc/skin/left_menu_line.gif) left bottom repeat-x; }
+  .pc-side li.on > a { background: #943306; color: #fff; font-weight: 700; }
+  .pc-side li > a:hover { color: #943306; }
+  .pc-side li.on > a:hover { color: #fff; }
+  .pc-side .sub { padding: 2px 0 6px; }
+  .pc-side .sub li > a { font-size: 10.7px; color: #7e7e7e; padding: 0 0 0 10px; height: 18px; line-height: 18px; margin-top: 2px;
+    background: url(/images/pc/skin/left_menu_menu2_bg_off.gif) no-repeat; }
+  .pc-side .sub li.on > a { background: url(/images/pc/skin/left_menu_menu2_bg_on.gif) no-repeat; color: #484848; font-weight: 400; }
+
+  .pc-subtabs { background: #f3f3f3; padding: 11px 0; text-align: center; margin: 0 22px 12px; }
+  .pc-subtabs a { font-size: 13.3px; color: #818181; padding: 0 12px; }
+  .pc-subtabs a + a { border-left: 1px solid #ccc; }
+  .pc-subtabs a.on { color: #ff5a00; font-weight: 700; }
+  .pc-count { text-align: right; font-size: 13.3px; color: #777; padding: 0 22px 8px; border-bottom: 1px solid #ddd; margin-bottom: 16px; }
+  .pc-count b { color: #cb0000; }
+  .pc-empty { text-align: center; color: #999; padding: 60px 0; }
+
+  .pc-grid { display: grid; grid-template-columns: repeat(4, 230px); justify-content: center; row-gap: 28px; padding-bottom: 20px; }
+  .pc-grid a { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .pc-grid .img { width: 202px; height: 202px; border: 1px solid #ddd; background: #fff; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .pc-grid .img img { max-width: 200px; max-height: 200px; }
+  .pc-grid .n { font-size: 13.3px; color: #818181; line-height: 1.4; }
+  .pc-grid .p { font-size: 13.3px; font-weight: 700; color: #ff4200; margin-top: 3px; }
+  .pc-grid a:hover .n { text-decoration: underline; }
+
+  /* 상품 상세 */
+  .pc-detail .top { display: flex; gap: 30px; padding: 0 15px 28px; }
+  .pc-detail .pic { width: 280px; height: 280px; flex: none; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; }
+  .pc-detail .pic img { max-width: 250px; max-height: 250px; }
+  .pc-detail .info { flex: 1; border-top: 2px solid #aaa; font-size: 13.3px; color: #646464; }
+  .pc-detail .name { background: #eee; padding: 8px 10px; font-weight: 700; color: #888; line-height: 1.4; }
+  .pc-detail .row { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-bottom: 1px solid #eee; }
+  .pc-detail .row b { color: #646464; width: 70px; }
+  .pc-detail .row .pr { color: #ff4200; font-weight: 700; font-size: 13.3px; }
+  .pc-detail .row input { width: 44px; height: 20px; border: 1px solid #aaa; font-size: 12px; padding: 0 3px; }
+  .pc-detail .btns { display: flex; justify-content: center; gap: 4px; padding-top: 22px; }
+  .pc-detail .btns a, .pc-detail .btns span { width: 130px; height: 26px; line-height: 26px; text-align: center; font-size: 16px; color: #fff; }
+  .pc-detail .btns .cart { background: #b30000; }
+  .pc-detail .btns .buy { background: #666; }
+  .pc-detail .btns .off { opacity: .5; }
+  .pc-dh { display: flex; align-items: center; gap: 6px; font-size: 13.3px; font-weight: 900; color: #888; padding: 10px 10px; border-top: 2px solid #aaa; border-bottom: 1px solid #ddd; margin-top: 10px; }
+  .pc-dbody { padding: 20px 0 30px; }
+  .pc-dbody img { display: block; max-width: 100%; height: auto; }
+  .pc-dbody .txt { padding: 20px 10px 0; font-size: 13.3px; color: #777; line-height: 1.8; border-top: 1px solid #eee; margin-top: 20px; }
+  .pc-dnote { font-size: 13.3px; color: #646464; padding: 16px 10px 10px; }
+  .pc-dnote a { color: #943306; font-weight: 700; text-decoration: underline; }
+}

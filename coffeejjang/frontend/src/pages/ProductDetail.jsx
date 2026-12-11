@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom'
 import { api, won } from '../api.js'
 import useFetch from '../useFetch.js'
 import { SubHeader } from '../components/Header.jsx'
+import { PcShopLayout, PcProductDetail } from '../components/pc/PcShop.jsx'
+import useIsPc from '../useIsPc.js'
 
 // 상품 상세.
 // 1차: 결제는 기존 사이트에서 한다 (설계 결정 ⑥) → [구매하기]는 기존 사이트의 같은 상품 페이지로 이동.
@@ -10,6 +12,18 @@ import { SubHeader } from '../components/Header.jsx'
 export default function ProductDetail() {
   const { id } = useParams()
   const { data: product, error } = useFetch(() => api.product(id), [id])
+  const isPc = useIsPc()
+  const { data: categories } = useFetch(api.categories)
+
+  // PC(폭 1024px 이상): 기존 사이트처럼 왼쪽 카테고리 메뉴 + 사진·정보 2단
+  if (isPc) {
+    return (
+      <PcShopLayout categories={categories} current={product?.categoryCode} title={product?.categoryName ?? '쇼핑몰'}>
+        {error && <p className="msg">{error}</p>}
+        {product && <PcProductDetail product={product} />}
+      </PcShopLayout>
+    )
+  }
 
   if (error) return <><SubHeader /><p className="msg">{error}</p></>
   if (!product) return <SubHeader />
