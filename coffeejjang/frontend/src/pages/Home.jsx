@@ -5,9 +5,15 @@ import useFetch from '../useFetch.js'
 import { MainHeader } from '../components/Header.jsx'
 import TabBar from '../components/TabBar.jsx'
 import ProductCard from '../components/ProductCard.jsx'
+import PcHome from '../components/pc/PcHome.jsx'
+import useIsPc from '../useIsPc.js'
 
 export default function Home() {
   const { data, error } = useFetch(api.home)
+  const isPc = useIsPc()
+
+  // PC(폭 1024px 이상): 기존 사이트 메인 화면 그대로
+  if (isPc) return <PcHome data={data} />
 
   return (
     <>

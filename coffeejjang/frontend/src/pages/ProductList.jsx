@@ -4,6 +4,8 @@ import useFetch from '../useFetch.js'
 import { SubHeader } from '../components/Header.jsx'
 import TabBar from '../components/TabBar.jsx'
 import ProductCard from '../components/ProductCard.jsx'
+import { PcShopLayout, PcProductGrid } from '../components/pc/PcShop.jsx'
+import useIsPc from '../useIsPc.js'
 
 export default function ProductList() {
   // ?category=coffee 같은 쿼리스트링 읽기
@@ -16,6 +18,18 @@ export default function ProductList() {
   // 지금 선택된 카테고리의 대분류 찾기 (소분류를 골랐으면 그 부모)
   const root = categories?.find((c) => c.code === current || c.children.some((k) => k.code === current))
   const title = root?.name ?? '쇼핑몰'
+  const isPc = useIsPc()
+
+  // PC(폭 1024px 이상): 기존 사이트처럼 왼쪽 카테고리 메뉴 + 4열 목록
+  if (isPc) {
+    const sub = root?.children.find((k) => k.code === current)
+    return (
+      <PcShopLayout categories={categories} current={current} title={sub?.name ?? title}>
+        {error && <p className="msg">{error}</p>}
+        <PcProductGrid root={root} current={current} products={products} loading={loading} />
+      </PcShopLayout>
+    )
+  }
 
   return (
     <>
