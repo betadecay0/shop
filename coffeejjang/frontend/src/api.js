@@ -57,6 +57,8 @@ async function fetchBlob(url, password) {
 
 export const api = {
   home: () => request('/api/home'),
+  // 홈 메인 배너 → [{ id, imageUrl, linkUrl, altText }]
+  banners: () => request('/api/banners'),
   categories: () => request('/api/categories'),
   products: (category) =>
     request(category ? `/api/products?category=${encodeURIComponent(category)}` : '/api/products'),
@@ -100,6 +102,11 @@ export const adminApi = {
   addProductImages: (id, images) => postMultipart(`/api/admin/products/${id}/images`, undefined, images, 'images'),
   removeProductImage: (id, imageId) => del(`/api/admin/products/${id}/images/${imageId}`),
   mainProductImage: (id, imageId) => patch(`/api/admin/products/${id}/images/${imageId}/main`),
+
+  // 홈 메인 배너 (숨긴 배너 포함)
+  banners: () => request('/api/admin/banners'),
+  createBanner: (data, image) => postMultipart('/api/admin/banners', data, [image], 'image'),
+  updateBanner: (id, data) => put(`/api/admin/banners/${id}`, data),
 
   // 임대 머신 (이미지 1장)
   machines: () => request('/api/admin/machines'),

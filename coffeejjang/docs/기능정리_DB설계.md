@@ -88,6 +88,8 @@
 | ⑭ | 관리자가 올리는 상품·머신 이미지는 **서버 디스크**(uploads/catalog, Docker 볼륨), `/api/files/catalog/**` 로 공개 | 무료, 지금 구조 그대로. 파일명 UUID 라 캐시 길게. 비공개인 문의 첨부와 폴더·접근 방식 분리 | S3/R2 같은 클라우드 저장소 (서버 이전이 쉬우나 가입·키·비용) |
 | ⑮ | 상품·머신 **삭제 대신 숨김**(`visible=false`, soft delete) | 문의·주문이 상품을 참조하고 있어도 안전, 실수해도 되살릴 수 있음 | 완전 삭제 (연결된 데이터 처리 필요) |
 | ⑯ | CI/CD: GitHub Actions. push·PR 마다 백엔드 테스트·빌드 + 프론트 빌드, main 통과 시 **SSH 로 서버에서 git pull → docker compose up --build** | 서버 1대·소규모라 설정이 가장 단순. 테스트는 H2 프로필이라 CI 에 DB 불필요. 배포 전용 SSH 키, 배포 동시 실행 방지, 배포 후 헬스체크 | Actions 에서 이미지 빌드 → GHCR → 서버는 pull 만 (서버 부담↓, 설정↑) |
+| ⑰ | 백엔드는 **Spring Boot 유지** (2027-01-01, Node.js·Django 전환 검토 후) | NestJS 로 설치사례 API 를 옮겨 보니 구조가 Spring 과 거의 같아 다시 만드는 이득이 작음. 기존 강점인 Java 를 깊게 파고, 새로 배우는 시간은 React 화면에 씀 | NestJS 전환 (`feature/node-backend` 에 시험 코드 보관), Django (관리자 화면 기본 제공) |
+| ⑱ | **단순 조회·등록은 Service 없이 Controller 에서 바로 처리**, 여러 테이블을 바꾸거나 규칙이 있으면 Service 로 분리 | 전달만 하는 층을 줄여 코드가 짧고 읽기 쉬움. 배너·설치사례·머신은 Controller, 주문·문의는 Service | 모든 기능에 Service 를 두기 |
 
 ### ERD (1차 범위)
 
