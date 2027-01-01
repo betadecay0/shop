@@ -2,6 +2,8 @@ package com.coffeejjang.inquiry;
 
 import java.time.LocalDateTime;
 
+import org.hibernate.Length;
+
 import jakarta.persistence.*;
 
 /** 문의글의 댓글. 손님(GUEST)과 관리자(ADMIN)가 주고받는다. (설계 결정 ⑧) */
@@ -24,8 +26,9 @@ public class InquiryComment {
     @Column(nullable = false, length = 50)
     private String writerName;
 
+    /** length 를 빼면 @Column 기본값 255 때문에 MySQL 칸이 tinytext(한글 85자)로 만들어진다 */
     @Lob
-    @Column(nullable = false)
+    @Column(nullable = false, length = Length.LONG32)
     private String content;
 
     private LocalDateTime createdAt = LocalDateTime.now();
