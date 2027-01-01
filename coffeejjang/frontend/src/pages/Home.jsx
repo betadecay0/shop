@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api.js'
 import useFetch from '../useFetch.js'
+import useBanners from '../useBanners.js'
+import BannerLink from '../components/BannerLink.jsx'
 import { MainHeader } from '../components/Header.jsx'
 import TabBar from '../components/TabBar.jsx'
 import ProductCard from '../components/ProductCard.jsx'
@@ -95,29 +96,25 @@ const QUICK = [
     <Svg><path d="M3 20l1.3-3.9A8 7.5 0 1 1 7.7 19z" /><path d="M8 11.5v.01M12 11.5v.01M16 11.5v.01" /></Svg>) },
 ]
 
-/** 메인 배너: 기존 사이트 슬라이드 이미지 2장을 4초마다 넘긴다. 누르면 무상임대 안내로. */
-const BANNERS = ['/images/banner/main01.jpg', '/images/banner/main02.jpg']
-
+/** 메인 배너: 관리자가 등록한 배너를 4초마다 넘긴다 */
 function Banner() {
-  const [index, setIndex] = useState(0)
-
-  useEffect(() => {
-    const timer = setInterval(() => setIndex(i => (i + 1) % BANNERS.length), 4000)
-    return () => clearInterval(timer)
-  }, [])
+  const { banners, index, setIndex, loading } = useBanners(4000)
+  if (!loading && banners.length === 0) return null
 
   return (
     <div className="banner">
-      <Link to="/rental" aria-label="무상임대 안내">
-        {BANNERS.map((src, i) => (
-          <img key={src} src={src} alt={i === 0 ? '진한 에스프레소를 느껴보세요' : ''} className={i === index ? 'on' : ''} />
+      <BannerLink banner={banners[index]}>
+        {banners.map((b, i) => (
+          <img key={b.id} src={b.imageUrl} alt={i === index ? b.altText : ''} className={i === index ? 'on' : ''} />
         ))}
-      </Link>
-      <div className="dots">
-        {BANNERS.map((src, i) => (
-          <button key={src} type="button" className={i === index ? 'on' : ''} onClick={() => setIndex(i)} aria-label={`배너 ${i + 1}`} />
-        ))}
-      </div>
+      </BannerLink>
+      {banners.length > 1 && (
+        <div className="dots">
+          {banners.map((b, i) => (
+            <button key={b.id} type="button" className={i === index ? 'on' : ''} onClick={() => setIndex(i)} aria-label={`배너 ${i + 1}`} />
+          ))}
+        </div>
+      )}
     </div>
   )
 }

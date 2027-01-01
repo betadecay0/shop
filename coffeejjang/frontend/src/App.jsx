@@ -19,6 +19,7 @@ import AdminHome from './pages/admin/AdminHome.jsx'
 import AdminProducts from './pages/admin/AdminProducts.jsx'
 import AdminProductForm from './pages/admin/AdminProductForm.jsx'
 import AdminMachines from './pages/admin/AdminMachines.jsx'
+import AdminBanners from './pages/admin/AdminBanners.jsx'
 import Ready from './pages/Ready.jsx'
 import InfoPage, { Location } from './pages/InfoPage.jsx'
 import CaseList from './pages/CaseList.jsx'
@@ -74,6 +75,7 @@ export default function App() {
           <Route path="products/new" element={<AdminProductForm />} />
           <Route path="products/:id" element={<AdminProductForm />} />
           <Route path="machines" element={<AdminMachines />} />
+          <Route path="banners" element={<AdminBanners />} />
         </Route>
         <Route path="*" element={<p style={{ padding: 20 }}>페이지를 찾을 수 없습니다.</p>} />
       </Routes>
