@@ -47,7 +47,7 @@
 
   /* ── 홈 ── */
   .pc-slider { position: relative; height: 660px; overflow: hidden; background: #000; }
-  .pc-slider img { position: absolute; top: 0; left: 50%; width: 1920px; height: 660px; margin-left: -960px; opacity: 0; transition: opacity 1s; }
+  .pc-slider img { position: absolute; top: 0; left: 50%; width: 1920px; height: 660px; object-fit: cover; margin-left: -960px; opacity: 0; transition: opacity 1s; }
   .pc-slider img.on { opacity: 1; }
 
   .pc-quick { display: grid; grid-template-columns: repeat(4, 1fr); padding: 48px 0 30px; text-align: center; }

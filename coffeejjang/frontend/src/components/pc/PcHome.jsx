@@ -1,12 +1,11 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, won } from '../../api.js'
 import useFetch from '../../useFetch.js'
+import useBanners from '../../useBanners.js'
+import BannerLink from '../BannerLink.jsx'
 
 // PC 홈: 기존 사이트(coffeejjang.co.kr/2020home) 메인 화면을 그대로 옮김.
 // 풀폭 슬라이드(1920×660) → 퀵메뉴 4개(원래 아이콘) → Best PRODUCTS 4열 → PHOTO GALLERY → 상담 전화 띠
-
-const SLIDES = ['/images/banner/main01.jpg', '/images/banner/main02.jpg']
 
 const QUICK = [
   { to: '/rental', title: '무상임대', sub: '에스프레소머신 무상임대안내', icon: '/images/pc/main_icon01.png' },
@@ -77,16 +76,16 @@ export default function PcHome({ data }) {
 }
 
 function Slider() {
-  const [cur, setCur] = useState(0)
-  useEffect(() => {
-    const t = setInterval(() => setCur((c) => (c + 1) % SLIDES.length), 5000)
-    return () => clearInterval(t)
-  }, [])
+  const { banners, index, loading } = useBanners(5000)
+  if (!loading && banners.length === 0) return null
+
   return (
     <div className="pc-slider">
-      {SLIDES.map((src, i) => (
-        <img key={src} src={src} alt={i === 0 ? '매일매일 신선한 프리미엄 커피 - 진한 에스프레소를 느껴보세요!' : ''} className={i === cur ? 'on' : ''} />
-      ))}
+      <BannerLink banner={banners[index]}>
+        {banners.map((b, i) => (
+          <img key={b.id} src={b.imageUrl} alt={i === index ? b.altText : ''} className={i === index ? 'on' : ''} />
+        ))}
+      </BannerLink>
     </div>
   )
 }

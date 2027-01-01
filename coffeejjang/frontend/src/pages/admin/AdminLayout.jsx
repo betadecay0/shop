@@ -35,6 +35,7 @@ export default function AdminLayout() {
         <NavLink to="/admin/inquiries" className={on}>문의</NavLink>
         <NavLink to="/admin/products" className={on}>상품</NavLink>
         <NavLink to="/admin/machines" className={on}>임대머신</NavLink>
+        <NavLink to="/admin/banners" className={on}>배너</NavLink>
       </nav>
       <Outlet />
     </>

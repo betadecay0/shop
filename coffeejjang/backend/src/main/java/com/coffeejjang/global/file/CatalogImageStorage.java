@@ -15,8 +15,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
- * 관리자가 올리는 상품·머신 이미지 저장 (설계 결정 ⑭: 서버 디스크).
- * - uploads/catalog/{products|machines}/UUID.확장자 로 저장
+ * 관리자가 올리는 상품·머신·배너 이미지 저장 (설계 결정 ⑭: 서버 디스크).
+ * - uploads/catalog/{products|machines|banners}/UUID.확장자 로 저장
  * - 공개 이미지라 /api/files/catalog/** 로 누구나 볼 수 있게 내려준다 (WebConfig)
  * - 비공개인 문의 첨부(InquiryFileStorage)와 폴더·접근 방식을 분리
  */
@@ -34,6 +34,7 @@ public class CatalogImageStorage {
         this.root = Path.of(uploadDir, "catalog").toAbsolutePath().normalize();
         Files.createDirectories(root.resolve("products"));
         Files.createDirectories(root.resolve("machines"));
+        Files.createDirectories(root.resolve("banners"));
     }
 
     public Path root() {
@@ -55,7 +56,7 @@ public class CatalogImageStorage {
         }
     }
 
-    /** 저장하고 화면에서 쓸 URL 목록을 돌려준다. folder = products | machines */
+    /** 저장하고 화면에서 쓸 URL 목록을 돌려준다. folder = products | machines | banners */
     public List<String> store(String folder, List<MultipartFile> files) {
         return nonEmpty(files).stream().map(f -> store(folder, f)).toList();
     }
